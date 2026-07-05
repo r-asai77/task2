@@ -1,0 +1,321 @@
+// ============================================================
+// タスク（一覧・詳細・フォーム）
+// ============================================================
+
+.page-task {
+  // フィルターバー
+  .task-filter-bar {
+    align-items: center;
+    background-color: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: $radius-card;
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+
+  .filter-select {
+    background-color: var(--bg-input);
+    border: 0.5px solid var(--border);
+    border-radius: $radius;
+    color: var(--text-secondary);
+    font-size: 12px;
+    padding: 6px 10px;
+    width: auto;
+    cursor: pointer;
+  }
+
+  .filter-input {
+    background-color: var(--bg-input);
+    border: 0.5px solid var(--border);
+    border-radius: $radius;
+    color: var(--text-primary);
+    font-size: 12px;
+    padding: 6px 10px;
+    width: 200px;
+  }
+
+  // タスクテーブル
+  .task-table {
+    background-color: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: $radius-card;
+    overflow: hidden;
+    width: 100%;
+
+    &-header {
+      border-bottom: 0.5px solid var(--border);
+      color: var(--text-muted);
+      display: grid;
+      font-size: 11px;
+      grid-template-columns: 2fr 100px 100px 100px 120px 80px;
+      letter-spacing: 0.05em;
+      padding: 10px 20px;
+      text-transform: uppercase;
+    }
+
+    &-row {
+      align-items: center;
+      border-bottom: 0.5px solid var(--border);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 2fr 100px 100px 100px 120px 80px;
+      padding: 13px 20px;
+      transition: background-color 0.1s;
+      text-decoration: none;
+
+      &:last-child { border-bottom: none; }
+      &:hover { background-color: var(--bg-input); }
+    }
+
+    &-title {
+      align-items: center;
+      color: var(--text-primary);
+      display: flex;
+      font-size: 13px;
+      gap: 8px;
+
+      &.done {
+        color: var(--text-muted);
+        text-decoration: line-through;
+      }
+    }
+
+    &-cell {
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+  }
+
+  .task-project-tag {
+    background-color: var(--accent-bg);
+    border-radius: 4px;
+    color: var(--accent);
+    font-size: 10px;
+    padding: 2px 6px;
+    white-space: nowrap;
+  }
+
+  .due-overdue {
+    color: var(--danger);
+    font-weight: 500;
+  }
+
+  // タスク詳細
+  .task-detail-layout {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr 300px;
+    align-items: start;
+  }
+
+  .task-detail-main {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .task-detail-card {
+    @extend .card;
+  }
+
+  .task-detail-title {
+    color: var(--text-primary);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  .task-detail-meta {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .task-detail-desc {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .section-title {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  // サブタスク
+  .subtask-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .subtask-row {
+    align-items: center;
+    background-color: var(--bg-input);
+    border-radius: $radius;
+    display: flex;
+    gap: 10px;
+    padding: 8px 12px;
+  }
+
+  .subtask-check {
+    accent-color: var(--accent);
+    cursor: pointer;
+    height: 14px;
+    width: 14px;
+    flex-shrink: 0;
+  }
+
+  .subtask-title {
+    color: var(--text-primary);
+    flex: 1;
+    font-size: 13px;
+
+    &.done {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+  }
+
+  // コメント
+  .comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .comment-row {
+    display: flex;
+    gap: 12px;
+  }
+
+  .comment-body {
+    background-color: var(--bg-input);
+    border-radius: $radius;
+    flex: 1;
+    padding: 12px 14px;
+  }
+
+  .comment-header {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .comment-author {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .comment-time {
+    color: var(--text-muted);
+    font-size: 11px;
+  }
+
+  .comment-text {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .comment-form {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .comment-input {
+    flex: 1;
+    resize: vertical;
+    min-height: 72px;
+  }
+
+  // タスク詳細サイドバー
+  .task-detail-side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .task-side-card {
+    @extend .card;
+    padding: 18px;
+  }
+
+  .task-side-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+
+    &:last-child { margin-bottom: 0; }
+  }
+
+  .task-side-label {
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .task-side-value {
+    align-items: center;
+    color: var(--text-primary);
+    display: flex;
+    font-size: 13px;
+    gap: 8px;
+  }
+
+  // タスクフォーム
+  .task-form-layout {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr 280px;
+    align-items: start;
+  }
+
+  .task-form-main {
+    @extend .card;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .task-form-side {
+    @extend .card;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .ai-btn {
+    align-items: center;
+    background-color: var(--accent-bg);
+    border: 0.5px solid var(--accent);
+    border-radius: $radius;
+    color: var(--accent);
+    cursor: pointer;
+    display: flex;
+    font-size: 12px;
+    gap: 6px;
+    padding: 6px 12px;
+    transition: opacity 0.15s;
+    width: fit-content;
+
+    &:hover { opacity: 0.8; }
+  }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/head :: head('プロジェクト一覧')}"></head>
+<body>
+<div class="layout">
+
+    <th:block th:replace="~{layout/sidebar :: sidebar(${team}, ${user})}"></th:block>
+
+    <main class="main page-project">
+        <div class="topbar">
+            <div class="topbar-title" th:text="${team.name}"></div>
+            <div class="topbar-right">
+                <a th:href="@{/dashboard/teams/{id}/projects/new(id=${team.id})}" class="btn btn-primary" style="width:auto;">＋ プロジェクトを作成</a>
+                <div class="avatar" th:text="${user.lastName.substring(0,1)}"></div>
+            </div>
+        </div>
+
+        <div class="project-grid">
+
+            <a th:href="@{/dashboard/teams/{id}/projects/1(id=${team.id})}" class="project-card" style="text-decoration:none;">
+                <div class="project-card-header">
+                    <div class="project-icon" style="background-color:#2a2040;">🚀</div>
+                    <div>
+                        <div class="project-name">バックエンド開発</div>
+                        <span class="project-status-badge project-status-active">進行中</span>
+                    </div>
+                </div>
+                <div class="project-desc">APIの設計・実装・テストを行うプロジェクト</div>
+                <div class="project-progress">
+                    <div class="project-meta">
+                        <span>タスク 12件</span>
+                        <span>完了 5件</span>
+                        <span>期限 7/31</span>
+                    </div>
+                    <div class="project-progress-bar">
+                        <div class="project-progress-fill" style="width:42%;"></div>
+                    </div>
+                </div>
+                <div class="project-meta">
+                    <span>メンバー 3人</span>
+                </div>
+            </a>
+
+            <a th:href="@{/dashboard/teams/{id}/projects/2(id=${team.id})}" class="project-card" style="text-decoration:none;">
+                <div class="project-card-header">
+                    <div class="project-icon" style="background-color:#1a3040;">🎨</div>
+                    <div>
+                        <div class="project-name">UIデザイン</div>
+                        <span class="project-status-badge project-status-active">進行中</span>
+                    </div>
+                </div>
+                <div class="project-desc">画面デザインおよびコンポーネント設計</div>
+                <div class="project-progress">
+                    <div class="project-meta">
+                        <span>タスク 8件</span>
+                        <span>完了 6件</span>
+                        <span>期限 7/20</span>
+                    </div>
+                    <div class="project-progress-bar">
+                        <div class="project-progress-fill" style="width:75%;"></div>
+                    </div>
+                </div>
+                <div class="project-meta">
+                    <span>メンバー 2人</span>
+                </div>
+            </a>
+
+            <a th:href="@{/dashboard/teams/{id}/projects/3(id=${team.id})}" class="project-card" style="text-decoration:none;">
+                <div class="project-card-header">
+                    <div class="project-icon" style="background-color:#1a3020;">📋</div>
+                    <div>
+                        <div class="project-name">要件定義</div>
+                        <span class="project-status-badge project-status-archived">完了</span>
+                    </div>
+                </div>
+                <div class="project-desc">システム要件の洗い出しとドキュメント化</div>
+                <div class="project-progress">
+                    <div class="project-meta">
+                        <span>タスク 6件</span>
+                        <span>完了 6件</span>
+                        <span>期限 6/30</span>
+                    </div>
+                    <div class="project-progress-bar">
+                        <div class="project-progress-fill" style="width:100%;background-color:var(--success);"></div>
+                    </div>
+                </div>
+                <div class="project-meta">
+                    <span>メンバー 4人</span>
+                </div>
+            </a>
+
+            <a th:href="@{/dashboard/teams/{id}/projects/new(id=${team.id})}" class="project-card" style="border-style:dashed;text-decoration:none;align-items:center;justify-content:center;min-height:160px;">
+                <div style="color:var(--text-muted);font-size:13px;text-align:center;">
+                    <div style="font-size:24px;margin-bottom:8px;">＋</div>
+                    新しいプロジェクトを作成
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+</div>
+</body>
+</html>

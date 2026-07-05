@@ -1,0 +1,183 @@
+// ============================================================
+// マイページ
+// ============================================================
+
+.page-mypage {
+  .mypage-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .mypage-header {
+    @extend .card;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .mypage-avatar-lg {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--accent-bg);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .mypage-header-info {
+    flex: 1;
+  }
+
+  .mypage-fullname {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .mypage-loginid {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .mypage-edit-btn {
+    width: auto;
+    margin-left: auto;
+    font-size: 12px;
+    padding: 7px 16px;
+  }
+
+  .mypage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .mypage-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .mypage-section-title {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+  }
+
+  .mypage-field {
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--bg-primary);
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    &:first-of-type { padding-top: 0; }
+
+    &-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    &-value {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+  }
+
+  .mypage-security-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--bg-primary);
+
+    &:first-of-type { padding-top: 0; }
+
+    &-label {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    &-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+  }
+
+  .mypage-link {
+    color: var(--accent);
+    font-size: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+
+    &:hover { color: var(--accent-hover); }
+  }
+
+  .mypage-danger-area {
+    padding-top: 14px;
+    margin-top: 4px;
+  }
+
+  .mypage-danger-link {
+    color: var(--danger);
+    font-size: 12px;
+    text-decoration: none;
+
+    &:hover { opacity: 0.8; }
+  }
+
+  .mypage-team-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .mypage-team-tag {
+    background: var(--bg-input);
+    border: 0.5px solid var(--border);
+    border-radius: 99px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    padding: 4px 12px;
+  }
+
+  // 編集・パスワード変更フォーム
+  .mypage-form-layout {
+    max-width: 520px;
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+  }
+
+  .mypage-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .mypage-form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    padding-top: 8px;
+    border-top: 0.5px solid var(--border);
+  }
+}

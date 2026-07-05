@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/head :: head('プロジェクト')}"></head>
+<body>
+<div class="layout">
+
+    <th:block th:replace="~{layout/sidebar :: sidebar(${team}, ${user})}"></th:block>
+
+    <main class="main page-project page-task">
+        <div class="topbar">
+            <div class="kanban-header">
+                <a th:href="@{/dashboard/teams/{id}/projects(id=${team.id})}"
+                   style="color:var(--text-muted);font-size:13px;">← プロジェクト一覧</a>
+                <div class="kanban-project-name">バックエンド開発</div>
+                <span class="badge badge-high" style="font-size:11px;">期限 7/31</span>
+            </div>
+            <div class="topbar-right">
+                <div class="view-toggle">
+                    <button class="view-toggle-btn" id="btn-list" onclick="switchView('list')">リスト</button>
+                    <button class="view-toggle-btn" id="btn-kanban" onclick="switchView('kanban')">カンバン</button>
+                </div>
+                <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/new(tid=${team.id},pid=1)}" class="btn btn-primary" style="width:auto;">＋ タスクを追加</a>
+                <div class="avatar" th:text="${user.lastName.substring(0,1)}"></div>
+            </div>
+        </div>
+
+        <!-- フィルターバー -->
+        <div class="task-filter-bar">
+            <input class="filter-input" type="text" placeholder="タスクを検索..." autocomplete="off">
+            <select class="filter-select">
+                <option value="">すべてのステータス</option>
+                <option value="TODO">TODO</option>
+                <option value="IN_PROGRESS">進行中</option>
+                <option value="DONE">完了</option>
+            </select>
+            <select class="filter-select">
+                <option value="">すべての優先度</option>
+                <option value="HIGH">HIGH</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="LOW">LOW</option>
+            </select>
+        </div>
+
+        <!-- リスト表示 -->
+        <div id="view-list">
+            <div class="task-table">
+                <div class="task-table-header">
+                    <span>タスク名</span>
+                    <span>ステータス</span>
+                    <span>優先度</span>
+                    <span>期限</span>
+                    <span>担当者</span>
+                    <span></span>
+                </div>
+
+                <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/1(tid=${team.id},pid=1)}" class="task-table-row" style="text-decoration:none;">
+                    <div class="task-table-title">ユーザー認証APIの実装</div>
+                    <div class="task-table-cell"><span class="badge" style="background:var(--bg-input);color:var(--text-muted);border:0.5px solid var(--border);">TODO</span></div>
+                    <div class="task-table-cell"><span class="badge badge-high">HIGH</span></div>
+                    <div class="task-table-cell due-overdue">7/3</div>
+                    <div class="task-table-cell">田中 太郎</div>
+                    <div class="task-table-cell"></div>
+                </a>
+
+                <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/2(tid=${team.id},pid=1)}" class="task-table-row" style="text-decoration:none;">
+                    <div class="task-table-title">メール送信サービスの設定</div>
+                    <div class="task-table-cell"><span class="badge" style="background:var(--bg-input);color:var(--text-muted);border:0.5px solid var(--border);">TODO</span></div>
+                    <div class="task-table-cell"><span class="badge badge-medium">MEDIUM</span></div>
+                    <div class="task-table-cell">7/10</div>
+                    <div class="task-table-cell">山田 花子</div>
+                    <div class="task-table-cell"></div>
+                </a>
+
+                <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/5(tid=${team.id},pid=1)}" class="task-table-row" style="text-decoration:none;">
+                    <div class="task-table-title">APIエンドポイントの設計</div>
+                    <div class="task-table-cell"><span class="badge" style="background:var(--accent-bg);color:var(--accent);">進行中</span></div>
+                    <div class="task-table-cell"><span class="badge badge-high">HIGH</span></div>
+                    <div class="task-table-cell">7/6</div>
+                    <div class="task-table-cell">田中 太郎</div>
+                    <div class="task-table-cell"></div>
+                </a>
+
+                <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/6(tid=${team.id},pid=1)}" class="task-table-row" style="text-decoration:none;">
+                    <div class="task-table-title">データベース接続設定</div>
+                    <div class="task-table-cell"><span class="badge" style="background:var(--accent-bg);color:var(--accent);">進行中</span></div>
+                    <div class="task-table-cell"><span class="badge badge-medium">MEDIUM</span></div>
+                    <div class="task-table-cell">7/8</div>
+                    <div class="task-table-cell">鈴木 三郎</div>
+                    <div class="task-table-cell"></div>
+                </a>
+
+                <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/8(tid=${team.id},pid=1)}" class="task-table-row" style="text-decoration:none;">
+                    <div class="task-table-title" style="color:var(--text-muted);text-decoration:line-through;">DB設計レビュー</div>
+                    <div class="task-table-cell"><span class="badge badge-done">DONE</span></div>
+                    <div class="task-table-cell"><span class="badge badge-low">LOW</span></div>
+                    <div class="task-table-cell" style="color:var(--text-muted);">7/2</div>
+                    <div class="task-table-cell">佐藤 次郎</div>
+                    <div class="task-table-cell"></div>
+                </a>
+            </div>
+        </div>
+
+        <!-- カンバン表示 -->
+        <div id="view-kanban" style="display:none;">
+            <div class="kanban-board">
+
+                <!-- TODO -->
+                <div class="kanban-column">
+                    <div class="kanban-column-header">
+                        <div class="kanban-column-title">
+                            <span class="kanban-column-dot dot-todo"></span>
+                            TODO
+                        </div>
+                        <span class="kanban-count">4</span>
+                    </div>
+                    <div class="kanban-cards">
+                        <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/1(tid=${team.id},pid=1)}" class="kanban-card" style="text-decoration:none;">
+                            <div class="kanban-card-title">ユーザー認証APIの実装</div>
+                            <div class="kanban-card-footer">
+                                <div class="kanban-card-meta">
+                                    <span class="badge badge-high">HIGH</span>
+                                    <span class="kanban-card-due overdue">7/3</span>
+                                </div>
+                                <div class="avatar" style="width:24px;height:24px;font-size:10px;">田</div>
+                            </div>
+                        </a>
+                        <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/2(tid=${team.id},pid=1)}" class="kanban-card" style="text-decoration:none;">
+                            <div class="kanban-card-title">メール送信サービスの設定</div>
+                            <div class="kanban-card-footer">
+                                <div class="kanban-card-meta">
+                                    <span class="badge badge-medium">MEDIUM</span>
+                                    <span class="kanban-card-due">7/10</span>
+                                </div>
+                                <div class="avatar" style="width:24px;height:24px;font-size:10px;">山</div>
+                            </div>
+                        </a>
+                        <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/3(tid=${team.id},pid=1)}" class="kanban-card" style="text-decoration:none;">
+                            <div class="kanban-card-title">テスト仕様書の作成</div>
+                            <div class="kanban-card-footer">
+                                <div class="kanban-card-meta">
+                                    <span class="badge badge-low">LOW</span>
+                                    <span class="kanban-card-due">7/15</span>
+                                </div>
+                                <div style="width:24px;"></div>
+                            </div>
+                        </a>
+                        <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/4(tid=${team.id},pid=1)}" class="kanban-card" style="text-decoration:none;">
+                            <div class="kanban-card-title">エラーハンドリングの共通化</div>
+                            <div class="kanban-card-footer">
+                                <div class="kanban-card-meta">
+                                    <span class="badge badge-medium">MEDIUM</span>
+                                    <span class="kanban-card-due">7/20</span>
+                                </div>
+                                <div class="avatar" style="width:24px;height:24px;font-size:10px;">佐</div>
+                            </div>
+                        </a>
+                    </div>
+                    <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/new(tid=${team.id},pid=1)}" class="kanban-add-btn">＋ タスクを追加</a>
+                </div>
+
+                <!-- IN PROGRESS -->
+                <div class="kanban-column">
+                    <div class="kanban-column-header">
+                        <div class="kanban-column-title">
+                            <span class="kanban-column-dot dot-in-progress"></span>
+                            進行中
+                        </div>
+                        <span class="kanban-count">3</span>
+                    </div>
+                    <div class="kanban-cards">
+                        <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/5(tid=${team.id},pid=1)}" class="kanban-card" style="text-decoration:none;">
+                            <div class="kanban-card-title">APIエンドポイントの設計</div>
+                            <div class="kanban-card-footer">
+                                <div class="kanban-card-meta">
+                                    <span class="badge badge-high">HIGH</span>
+                                    <span class="kanban-card-due">7/6</span>
+                                </div>
+                                <div class="avatar" style="width:24px;height:24px;font-size:10px;">田</div>
+                            </div>
+                        </a>
+                        <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/6(tid=${team.id},pid=1)}" class="kanban-card" style="text-decoration:none;">
+                            <div class="kanban-card-title">データベース接続設定</div>
+                            <div class="kanban-card-footer">
+                                <div class="kanban-card-meta">
+                                    <span class="badge badge-medium">MEDIUM</span>
+                                    <span class="kanban-card-due">7/8</span>
+                                </div>
+                                <div class="avatar" style="width:24px;height:24px;font-size:10px;">鈴</div>
+                            </div>
+                        </a>
+                        <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/7(tid=${team.id},pid=1)}" class="kanban-card" style="text-decoration:none;">
+                            <div class="kanban-card-title">セキュリティ設定の実装</div>
+                            <div class="kanban-card-footer">
+                                <div class="kanban-card-meta">
+                                    <span class="badge badge-high">HIGH</span>
+                                    <span class="kanban-card-due">7/7</span>
+                                </div>
+                                <div class="avatar" style="width:24px;height:24px;font-size:10px;">山</div>
+                            </div>
+                        </a>
+                    </div>
+                    <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/new(tid=${team.id},pid=1)}" class="kanban-add-btn">＋ タスクを追加</a>
+                </div>
+
+                <!-- DONE -->
+                <div class="kanban-column">
+                    <div class="kanban-column-header">
+                        <div class="kanban-column-title">
+                            <span class="kanban-column-dot dot-done"></span>
+                            完了
+                        </div>
+                        <span class="kanban-count">5</span>
+                    </div>
+                    <div class="kanban-cards">
+                        <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/8(tid=${team.id},pid=1)}" class="kanban-card" style="text-decoration:none;opacity:0.6;">
+                            <div class="kanban-card-title" style="text-decoration:line-through;color:var(--text-muted);">DB設計レビュー</div>
+                            <div class="kanban-card-footer">
+                                <div class="kanban-card-meta">
+                                    <span class="badge badge-done">DONE</span>
+                                    <span class="kanban-card-due">7/2</span>
+                                </div>
+                                <div class="avatar" style="width:24px;height:24px;font-size:10px;">佐</div>
+                            </div>
+                        </a>
+                        <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/9(tid=${team.id},pid=1)}" class="kanban-card" style="text-decoration:none;opacity:0.6;">
+                            <div class="kanban-card-title" style="text-decoration:line-through;color:var(--text-muted);">プロジェクト構成の決定</div>
+                            <div class="kanban-card-footer">
+                                <div class="kanban-card-meta">
+                                    <span class="badge badge-done">DONE</span>
+                                    <span class="kanban-card-due">6/28</span>
+                                </div>
+                                <div class="avatar" style="width:24px;height:24px;font-size:10px;">田</div>
+                            </div>
+                        </a>
+                        <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/10(tid=${team.id},pid=1)}" class="kanban-card" style="text-decoration:none;opacity:0.6;">
+                            <div class="kanban-card-title" style="text-decoration:line-through;color:var(--text-muted);">依存関係の整理</div>
+                            <div class="kanban-card-footer">
+                                <div class="kanban-card-meta">
+                                    <span class="badge badge-done">DONE</span>
+                                    <span class="kanban-card-due">6/25</span>
+                                </div>
+                                <div style="width:24px;"></div>
+                            </div>
+                        </a>
+                    </div>
+                    <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/new(tid=${team.id},pid=1)}" class="kanban-add-btn">＋ タスクを追加</a>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+</div>
+<script>
+function switchView(view) {
+    document.getElementById('view-list').style.display = view === 'list' ? 'block' : 'none';
+    document.getElementById('view-kanban').style.display = view === 'kanban' ? 'block' : 'none';
+    document.getElementById('btn-list').classList.toggle('active', view === 'list');
+    document.getElementById('btn-kanban').classList.toggle('active', view === 'kanban');
+    localStorage.setItem('projectView', view);
+}
+
+(function() {
+    var saved = localStorage.getItem('projectView') || 'list';
+    switchView(saved);
+})();
+</script>
+</body>
+</html>

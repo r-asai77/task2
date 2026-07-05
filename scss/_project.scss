@@ -1,0 +1,314 @@
+// ============================================================
+// プロジェクト（一覧・カンバン・フォーム）
+// ============================================================
+
+.page-project {
+  // プロジェクト一覧
+  .project-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+
+  .project-card {
+    background-color: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: $radius-card;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    text-decoration: none;
+    transition: border-color 0.15s;
+
+    &:hover {
+      border-color: var(--accent);
+    }
+
+    &-header {
+      align-items: center;
+      display: flex;
+      gap: 10px;
+    }
+  }
+
+  .project-icon {
+    align-items: center;
+    border-radius: $radius;
+    display: flex;
+    font-size: 18px;
+    height: 38px;
+    justify-content: center;
+    width: 38px;
+  }
+
+  .project-name {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .project-desc {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .project-meta {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .project-progress {
+    margin-top: 4px;
+
+    &-bar {
+      background-color: var(--border);
+      border-radius: 99px;
+      height: 3px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    &-fill {
+      background-color: var(--accent);
+      border-radius: 99px;
+      height: 100%;
+    }
+  }
+
+  .project-status-badge {
+    border-radius: 99px;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+
+    &-active {
+      background-color: var(--success-bg);
+      color: var(--success);
+    }
+
+    &-archived {
+      background-color: var(--bg-input);
+      color: var(--text-muted);
+    }
+  }
+
+  // カンバンボード
+  .kanban-header {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .kanban-project-name {
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .kanban-board {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+
+  .kanban-column {
+    background-color: var(--bg-secondary);
+    border: 0.5px solid var(--border);
+    border-radius: $radius-card;
+    padding: 14px;
+
+    &-header {
+      align-items: center;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    &-title {
+      align-items: center;
+      display: flex;
+      font-size: 12px;
+      font-weight: 500;
+      gap: 8px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    &-dot {
+      border-radius: 50%;
+      height: 8px;
+      width: 8px;
+    }
+  }
+
+  .dot-todo        { background-color: var(--text-muted); }
+  .dot-in-progress { background-color: var(--accent); }
+  .dot-done        { background-color: var(--success); }
+
+  .kanban-count {
+    background-color: var(--bg-input);
+    border-radius: 99px;
+    color: var(--text-muted);
+    font-size: 11px;
+    padding: 1px 8px;
+  }
+
+  .kanban-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .kanban-card {
+    background-color: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: $radius;
+    cursor: pointer;
+    padding: 12px 14px;
+    transition: border-color 0.15s;
+
+    &:hover {
+      border-color: var(--accent);
+    }
+
+    &-title {
+      color: var(--text-primary);
+      font-size: 13px;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    &-footer {
+      align-items: center;
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    &-meta {
+      align-items: center;
+      display: flex;
+      gap: 6px;
+    }
+
+    &-due {
+      color: var(--text-muted);
+      font-size: 11px;
+
+      &.overdue { color: var(--danger); }
+    }
+  }
+
+  .kanban-add-btn {
+    align-items: center;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    font-size: 12px;
+    gap: 4px;
+    margin-top: 8px;
+    padding: 6px 4px;
+    text-decoration: none;
+    transition: color 0.15s;
+    width: 100%;
+
+    &:hover { color: var(--accent); }
+  }
+
+  // ビュー切り替えトグル
+  .view-toggle {
+    display: flex;
+    background: var(--bg-input);
+    border: 0.5px solid var(--border);
+    border-radius: $radius;
+    overflow: hidden;
+
+    &-btn {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      transition: background 0.15s, color 0.15s;
+
+      &:hover { color: var(--text-secondary); }
+
+      &.active {
+        background: var(--bg-secondary);
+        color: var(--text-primary);
+      }
+    }
+  }
+
+  // プロジェクト作成フォーム
+  .project-form-layout {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr 320px;
+    align-items: start;
+
+    &-main,
+    &-side {
+      @extend .card;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-label {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .form-row-2 {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    padding-top: 8px;
+  }
+
+  .member-search-hint {
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-top: 4px;
+  }
+
+  .member-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .member-row {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+  }
+}

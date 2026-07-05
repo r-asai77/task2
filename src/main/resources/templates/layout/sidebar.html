@@ -4,11 +4,24 @@
 <aside class="sidebar" th:fragment="sidebar(team, user)">
     <div class="sidebar-logo">TaskBoard</div>
 
-    <a th:href="@{/dashboard/teams/{id}(id=${team.id})}" class="sidebar-item active">
+    <a th:href="@{/dashboard/teams/{id}(id=${team.id})}" class="sidebar-item">
         ホーム
     </a>
-    <a href="#" class="sidebar-item">通知</a>
-    <a href="#" class="sidebar-item">マイページ</a>
+    <a th:href="@{/dashboard/teams/{id}/projects(id=${team.id})}" class="sidebar-item">
+        プロジェクト
+    </a>
+    <a th:href="@{/dashboard/teams/{id}/tasks(id=${team.id})}" class="sidebar-item">
+        マイタスク
+    </a>
+    <a th:href="@{/dashboard/teams/{id}/members(id=${team.id})}" class="sidebar-item">
+        メンバー管理
+    </a>
+    <a th:href="@{/dashboard/teams/{id}/notifications(id=${team.id})}" class="sidebar-item">
+        通知
+    </a>
+    <a th:href="@{/dashboard/teams/{id}/mypage(id=${team.id})}" class="sidebar-item">
+        マイページ
+    </a>
 
     <div class="sidebar-section">マイチーム</div>
     <a th:href="@{/dashboard/teams/{id}(id=${team.id})}" class="sidebar-item">
@@ -16,18 +29,22 @@
         <span th:text="${user.lastName + user.firstName + 'のマイチーム'}"></span>
     </a>
 
-    <div class="sidebar-section">チーム</div>
-    <a href="#" class="sidebar-item">
-        <span class="sidebar-team-dot" style="background-color: #5DCAA5;"></span>
-        開発チーム
-    </a>
-    <a href="#" class="sidebar-item">
-        <span class="sidebar-team-dot" style="background-color: #ED93B1;"></span>
-        デザインチーム
+    <th:block th:if="${teams != null and !teams.isEmpty()}">
+        <div class="sidebar-section">チーム</div>
+        <a th:each="t : ${teams}"
+           th:href="@{/dashboard/teams/{id}(id=${t.id})}"
+           class="sidebar-item">
+            <span class="sidebar-team-dot" style="background-color: var(--text-muted);"></span>
+            <span th:text="${t.name}"></span>
+        </a>
+    </th:block>
+
+    <a th:href="@{/teams/new}" class="sidebar-item sidebar-item-add">
+        ＋ チームを作成
     </a>
 
     <div class="sidebar-bottom">
-        <a href="#" class="sidebar-item">設定</a>
+        <a th:href="@{/dashboard/teams/{id}/settings(id=${team.id})}" class="sidebar-item">設定</a>
         <a th:href="@{/logout}" class="sidebar-item">ログアウト</a>
     </div>
 </aside>

@@ -1,0 +1,152 @@
+// ============================================================
+// 通知
+// ============================================================
+
+.page-notification {
+  .notif-mark-all-btn {
+    background: transparent;
+    border: 0.5px solid var(--border-strong);
+    border-radius: $radius;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 12px;
+    padding: 6px 14px;
+    transition: background 0.15s;
+
+    &:hover { background: var(--bg-secondary); }
+  }
+
+  // タブ
+  .notif-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 16px;
+    border-bottom: 0.5px solid var(--border);
+    padding-bottom: 0;
+  }
+
+  .notif-tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 13px;
+    margin-bottom: -1px;
+    padding: 8px 14px;
+    transition: color 0.15s;
+
+    &:hover { color: var(--text-secondary); }
+
+    &.active {
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+      font-weight: 500;
+    }
+  }
+
+  // 通知リスト
+  .notif-list {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: $radius-card;
+    overflow: hidden;
+  }
+
+  .notif-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 0.5px solid var(--border);
+    transition: background 0.1s;
+
+    &:last-child { border-bottom: none; }
+    &:hover { background: var(--bg-input); }
+
+    &.unread {
+      background: rgba(93, 202, 165, 0.04);
+
+      &:hover { background: rgba(93, 202, 165, 0.08); }
+    }
+  }
+
+  .notif-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .notif-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent-bg);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+
+    &-system {
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 14px;
+    }
+  }
+
+  .notif-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .notif-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .notif-actor {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .notif-link {
+    color: var(--accent);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+  }
+
+  .notif-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .notif-project-tag {
+    background: var(--accent-bg);
+    border-radius: 4px;
+    color: var(--accent);
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .notif-time {
+    color: var(--text-muted);
+    font-size: 11px;
+  }
+}

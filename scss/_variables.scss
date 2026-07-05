@@ -1,0 +1,107 @@
+// ============================================================
+// Bootstrap 変数上書き（importより前に定義）
+// ============================================================
+
+// カラー
+$primary:   #5DCAA5;
+$secondary: #888888;
+$success:   #5DCAA5;
+$danger:    #e8706e;
+$warning:   #d4a44c;
+$info:      #5DCAA5;
+$dark:      #252525;
+$light:     #e0e0e0;
+
+// ボディ
+$body-bg:    #1e1e1e;
+$body-color: #e0e0e0;
+
+// ボーダー
+$border-color: #333333;
+$border-radius: 8px;
+$border-radius-lg: 12px;
+
+// フォント
+$font-size-base: 0.875rem; // 14px
+
+// カード
+$card-bg:           #252525;
+$card-border-color: #333333;
+$card-border-radius: 12px;
+
+// フォーム
+$input-bg:           #1a1a1a;
+$input-border-color: #333333;
+$input-color:        #e0e0e0;
+$input-placeholder-color: #555555;
+$input-focus-border-color: #5DCAA5;
+$input-focus-box-shadow: none;
+
+// ボタン
+$btn-border-radius: 8px;
+$btn-font-size: 0.875rem;
+
+// バッジ
+$badge-border-radius: 99px;
+$badge-font-size: 0.6875rem;
+
+// ============================================================
+// デザイントークン — Charcoal B テーマ
+// ============================================================
+
+// カラー
+$bg-primary:    #1e1e1e;
+$bg-secondary:  #252525;
+$bg-card:       #252525;
+$bg-input:      #1a1a1a;
+
+$border:        #333333;
+$border-strong: #444444;
+
+$text-primary:   #e0e0e0;
+$text-secondary: #888888;
+$text-muted:     #555555;
+
+$accent:         #5DCAA5;
+$accent-bg:      rgba(42, 106, 74, 0.4);
+$accent-hover:   #72d4b2;
+
+$success:        #5DCAA5;
+$success-bg:     #1a3d2a;
+$danger:         #e8706e;
+$danger-bg:      #5a2020;
+$warning:        #d4a44c;
+$warning-bg:     #4a3a18;
+
+// 角丸
+$radius:      8px;
+$radius-card: 12px;
+
+// CSS カスタムプロパティとして出力（テンプレートから var(--xxx) で参照）
+:root {
+  --bg-primary:    #{$bg-primary};
+  --bg-secondary:  #{$bg-secondary};
+  --bg-card:       #{$bg-card};
+  --bg-input:      #{$bg-input};
+
+  --border:        #{$border};
+  --border-strong: #{$border-strong};
+
+  --text-primary:   #{$text-primary};
+  --text-secondary: #{$text-secondary};
+  --text-muted:     #{$text-muted};
+
+  --accent:         #{$accent};
+  --accent-bg:      #{$accent-bg};
+  --accent-hover:   #{$accent-hover};
+
+  --success:        #{$success};
+  --success-bg:     #{$success-bg};
+  --danger:         #{$danger};
+  --danger-bg:      #{$danger-bg};
+  --warning:        #{$warning};
+  --warning-bg:     #{$warning-bg};
+
+  --radius:      #{$radius};
+  --radius-card: #{$radius-card};
+}

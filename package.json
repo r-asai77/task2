@@ -1,0 +1,15 @@
+{
+  "name": "taskboard",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "sass --dev scss/main.scss:src/main/resources/static/css/main.css --style=expanded --source-map --silence-deprecation=import,global-builtin,color-functions,if-function",
+    "watch": "sass --watch scss/main.scss:src/main/resources/static/css/main.css --style=expanded --source-map --silence-deprecation=import,global-builtin,color-functions,if-function",
+    "build": "sass scss/main.scss:src/main/resources/static/css/main.css --style=compressed --no-source-map --silence-deprecation=import,global-builtin,color-functions,if-function"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3"
+  },
+  "devDependencies": {
+    "sass": "^1.89.2"
+  }
+}

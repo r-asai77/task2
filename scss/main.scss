@@ -1,0 +1,27 @@
+// ============================================================
+// TaskBoard — メインエントリーポイント
+// ============================================================
+
+@use 'sass:math';
+
+// 1. 変数・トークン（Bootstrap変数上書きも含む）
+@import 'variables';
+
+// 2. Bootstrap
+@import '../node_modules/bootstrap/scss/bootstrap';
+
+// 3. ベース・共通コンポーネント（Bootstrap上書き含む）
+@import 'base';
+
+// 3. グローバルレイアウト
+@import 'layout';
+
+// 4. 画面別スタイル
+@import 'auth';
+@import 'dashboard';
+@import 'project';
+@import 'task';
+@import 'team';
+@import 'mypage';
+@import 'settings';
+@import 'notification';

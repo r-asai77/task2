@@ -1,0 +1,212 @@
+// ============================================================
+// 設定画面
+// ============================================================
+
+.page-settings {
+  // タブナビ
+  .settings-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+    border-bottom: 0.5px solid var(--border);
+    padding-bottom: 0;
+  }
+
+  .settings-tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 13px;
+    margin-bottom: -1px;
+    padding: 8px 16px;
+    transition: color 0.15s;
+
+    &:hover { color: var(--text-secondary); }
+
+    &.active {
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+      font-weight: 500;
+    }
+  }
+
+  .settings-tab-danger {
+    margin-left: auto;
+
+    &:hover { color: var(--danger); }
+    &.active {
+      border-bottom-color: var(--danger);
+      color: var(--danger);
+    }
+  }
+
+  .settings-panel {
+    max-width: 640px;
+  }
+
+  .settings-section-title {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+
+    &-danger { color: var(--danger); }
+  }
+
+  .settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 0;
+    border-bottom: 0.5px solid var(--bg-primary);
+    gap: 16px;
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    &:first-of-type { padding-top: 0; }
+
+    &-label {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    &-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    &-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    select {
+      width: auto;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+  }
+
+  // トグル
+  .toggle {
+    width: 36px;
+    height: 20px;
+    border-radius: 99px;
+    background: var(--border-strong);
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s;
+
+    &.on { background: var(--accent); }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    &.on::after {
+      background: #fff;
+      transform: translateX(16px);
+    }
+  }
+
+  // メンバー
+  .settings-members-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+
+    .settings-section-title { margin-bottom: 0; }
+  }
+
+  .settings-link {
+    color: var(--accent);
+    font-size: 12px;
+    text-decoration: none;
+
+    &:hover { color: var(--accent-hover); }
+  }
+
+  .settings-member-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 0.5px solid var(--bg-primary);
+
+    &:last-of-type { border-bottom: none; }
+
+    &-info { flex: 1; }
+    &-name { font-size: 13px; color: var(--text-primary); }
+    &-id   { font-size: 11px; color: var(--text-muted); }
+  }
+
+  .settings-badge {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 99px;
+
+    &-owner  { background: var(--accent-bg); color: var(--accent); }
+    &-member { background: var(--bg-input); color: var(--text-muted); border: 0.5px solid var(--border); }
+  }
+
+  .settings-remove-btn {
+    width: auto;
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+
+  .settings-invite-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+
+    input { flex: 1; }
+  }
+
+  .settings-invite-btn {
+    width: auto;
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 8px 16px;
+  }
+
+  // 危険な操作
+  .settings-danger-card {
+    border-color: var(--danger-bg);
+  }
+
+  .settings-danger-btn {
+    width: auto;
+    white-space: nowrap;
+    background: transparent;
+    border: 0.5px solid var(--danger-bg);
+    color: var(--danger);
+    font-size: 12px;
+    padding: 7px 14px;
+    flex-shrink: 0;
+    border-radius: $radius;
+    cursor: pointer;
+
+    &:hover { background: var(--danger-bg); }
+  }
+}

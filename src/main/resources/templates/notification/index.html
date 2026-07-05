@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/head :: head('通知')}"></head>
+<body>
+<div class="layout">
+
+    <th:block th:replace="~{layout/sidebar :: sidebar(${team}, ${user})}"></th:block>
+
+    <main class="main page-notification">
+        <div class="topbar">
+            <div class="topbar-title">通知</div>
+            <div class="topbar-right">
+                <button class="notif-mark-all-btn">すべて既読にする</button>
+                <div class="avatar" th:text="${user.lastName.substring(0,1)}"></div>
+            </div>
+        </div>
+
+        <!-- フィルタータブ -->
+        <div class="notif-tabs">
+            <button class="notif-tab active" onclick="filterTab(this, 'all')">すべて</button>
+            <button class="notif-tab" onclick="filterTab(this, 'unread')">未読</button>
+            <button class="notif-tab" onclick="filterTab(this, 'mention')">メンション</button>
+            <button class="notif-tab" onclick="filterTab(this, 'assign')">アサイン</button>
+        </div>
+
+        <!-- 通知リスト -->
+        <div class="notif-list">
+
+            <!-- 未読：アサイン -->
+            <div class="notif-item unread" data-type="assign">
+                <div class="notif-dot"></div>
+                <div class="notif-avatar" style="background:var(--warning-bg);color:var(--warning);">山</div>
+                <div class="notif-body">
+                    <div class="notif-text">
+                        <span class="notif-actor">山田 花子</span>さんがあなたをタスク
+                        <a class="notif-link" th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/1(tid=${team.id},pid=1)}">「ユーザー認証APIの実装」</a>
+                        に割り当てました
+                    </div>
+                    <div class="notif-meta">
+                        <span class="notif-project-tag">バックエンド開発</span>
+                        <span class="notif-time">10分前</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 未読：コメント -->
+            <div class="notif-item unread" data-type="mention">
+                <div class="notif-dot"></div>
+                <div class="notif-avatar" style="background:var(--danger-bg);color:var(--danger);">佐</div>
+                <div class="notif-body">
+                    <div class="notif-text">
+                        <span class="notif-actor">佐藤 次郎</span>さんがタスク
+                        <a class="notif-link" th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/5(tid=${team.id},pid=1)}">「APIエンドポイントの設計」</a>
+                        にコメントしました
+                    </div>
+                    <div class="notif-meta">
+                        <span class="notif-project-tag">バックエンド開発</span>
+                        <span class="notif-time">1時間前</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 未読：期限アラート -->
+            <div class="notif-item unread" data-type="assign">
+                <div class="notif-dot"></div>
+                <div class="notif-avatar notif-avatar-system">!</div>
+                <div class="notif-body">
+                    <div class="notif-text">
+                        タスク
+                        <a class="notif-link" th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/1(tid=${team.id},pid=1)}">「ユーザー認証APIの実装」</a>
+                        の期限が<span style="color:var(--danger);font-weight:500;">明日</span>に迫っています
+                    </div>
+                    <div class="notif-meta">
+                        <span class="notif-project-tag">バックエンド開発</span>
+                        <span class="notif-time">3時間前</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 既読：チーム招待 -->
+            <div class="notif-item" data-type="assign">
+                <div class="notif-dot" style="opacity:0;"></div>
+                <div class="notif-avatar" style="background:var(--accent-bg);color:var(--accent);">鈴</div>
+                <div class="notif-body">
+                    <div class="notif-text">
+                        <span class="notif-actor">鈴木 三郎</span>さんがチーム
+                        <span class="notif-link">「開発チームA」</span>
+                        に参加しました
+                    </div>
+                    <div class="notif-meta">
+                        <span class="notif-time">昨日</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 既読：ステータス変更 -->
+            <div class="notif-item" data-type="mention">
+                <div class="notif-dot" style="opacity:0;"></div>
+                <div class="notif-avatar" style="background:var(--warning-bg);color:var(--warning);">山</div>
+                <div class="notif-body">
+                    <div class="notif-text">
+                        <span class="notif-actor">山田 花子</span>さんがタスク
+                        <a class="notif-link" th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/8(tid=${team.id},pid=1)}">「DB設計レビュー」</a>
+                        を<span style="color:var(--success);">完了</span>にしました
+                    </div>
+                    <div class="notif-meta">
+                        <span class="notif-project-tag">バックエンド開発</span>
+                        <span class="notif-time">2日前</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 既読：コメント -->
+            <div class="notif-item" data-type="mention">
+                <div class="notif-dot" style="opacity:0;"></div>
+                <div class="notif-avatar" style="background:var(--danger-bg);color:var(--danger);">佐</div>
+                <div class="notif-body">
+                    <div class="notif-text">
+                        <span class="notif-actor">佐藤 次郎</span>さんがタスク
+                        <a class="notif-link" th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/5(tid=${team.id},pid=1)}">「APIエンドポイントの設計」</a>
+                        にコメントしました
+                    </div>
+                    <div class="notif-meta">
+                        <span class="notif-project-tag">バックエンド開発</span>
+                        <span class="notif-time">3日前</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+<script>
+function filterTab(btn, type) {
+    document.querySelectorAll('.notif-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.notif-item').forEach(item => {
+        if (type === 'all') {
+            item.style.display = 'flex';
+        } else if (type === 'unread') {
+            item.style.display = item.classList.contains('unread') ? 'flex' : 'none';
+        } else {
+            item.style.display = item.dataset.type === type ? 'flex' : 'none';
+        }
+    });
+}
+</script>
+</body>
+</html>

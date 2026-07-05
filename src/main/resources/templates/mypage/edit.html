@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/head :: head('プロフィール編集')}"></head>
+<body>
+<div class="layout">
+
+    <th:block th:replace="~{layout/sidebar :: sidebar(${team}, ${user})}"></th:block>
+
+    <main class="main page-mypage">
+        <div class="topbar">
+            <div style="display:flex;align-items:center;gap:12px;">
+                <a th:href="@{/dashboard/teams/{id}/mypage(id=${team.id})}"
+                   style="color:var(--text-muted);font-size:13px;">← マイページに戻る</a>
+                <div class="topbar-title">プロフィール編集</div>
+            </div>
+            <div class="topbar-right">
+                <div class="avatar" th:text="${user.lastName.substring(0,1)}"></div>
+            </div>
+        </div>
+
+        <form>
+            <div class="mypage-form-layout">
+
+                <div class="card">
+                    <div class="mypage-section-title">基本情報</div>
+
+                    <div class="mypage-form-row">
+                        <div class="form-group">
+                            <label class="mypage-field-label">姓</label>
+                            <input type="text" th:value="${user.lastName}" autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label class="mypage-field-label">名</label>
+                            <input type="text" th:value="${user.firstName}" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="mypage-field-label">ログインID</label>
+                        <input type="text" th:value="${user.loginId}" autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="mypage-field-label">メールアドレス</label>
+                        <input type="email" th:value="${user.email}" autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="mypage-field-label">電話番号</label>
+                        <input type="tel" th:value="${user.phone}" placeholder="例: 090-1234-5678" autocomplete="off">
+                    </div>
+
+                    <div class="mypage-form-actions">
+                        <a th:href="@{/dashboard/teams/{id}/mypage(id=${team.id})}" class="btn btn-secondary">キャンセル</a>
+                        <button type="submit" class="btn btn-primary" style="width:auto;">保存する</button>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </main>
+
+</div>
+</body>
+</html>

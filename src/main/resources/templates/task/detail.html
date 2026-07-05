@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/head :: head('タスク詳細')}"></head>
+<body>
+<div class="layout">
+
+    <th:block th:replace="~{layout/sidebar :: sidebar(${team}, ${user})}"></th:block>
+
+    <main class="main page-task">
+        <div class="topbar">
+            <div style="display:flex;align-items:center;gap:12px;">
+                <a th:href="@{/dashboard/teams/{id}/projects(id=${team.id})}"
+                   style="color:var(--text-muted);font-size:13px;">← カンバンに戻る</a>
+            </div>
+            <div class="topbar-right">
+                <a th:href="@{/dashboard/teams/{tid}/projects/{pid}/tasks/{taskId}/edit(tid=${team.id},pid=1,taskId=1)}" class="btn btn-secondary" style="font-size:13px;">編集</a>
+                <div class="avatar" th:text="${user.lastName.substring(0,1)}"></div>
+            </div>
+        </div>
+
+        <div class="task-detail-layout">
+
+            <!-- メインコンテンツ -->
+            <div class="task-detail-main">
+
+                <!-- タスク基本情報 -->
+                <div class="task-detail-card">
+                    <div class="task-detail-title">APIエンドポイントの設計</div>
+                    <div class="task-detail-meta">
+                        <span class="badge" style="background:var(--accent-bg);color:var(--accent);">進行中</span>
+                        <span class="badge badge-high">HIGH</span>
+                        <span style="color:var(--text-muted);font-size:12px;">期限: <span style="color:var(--danger);">7/3</span></span>
+                        <span style="color:var(--text-muted);font-size:12px;">開始: 6/25</span>
+                        <span style="color:var(--text-muted);font-size:12px;">見積: 8h</span>
+                    </div>
+                    <div class="task-detail-desc">
+                        REST APIの各エンドポイントを設計する。認証・チーム・プロジェクト・タスク・コメントの各リソースに対してHTTPメソッドとURLを定義し、リクエスト/レスポンスの仕様をまとめる。
+                    </div>
+                </div>
+
+                <!-- サブタスク -->
+                <div class="task-detail-card">
+                    <div class="section-title">サブタスク</div>
+                    <div class="subtask-list">
+                        <div class="subtask-row">
+                            <input type="checkbox" class="subtask-check" checked>
+                            <span class="subtask-title done">認証APIのエンドポイント定義</span>
+                        </div>
+                        <div class="subtask-row">
+                            <input type="checkbox" class="subtask-check" checked>
+                            <span class="subtask-title done">チームAPIのエンドポイント定義</span>
+                        </div>
+                        <div class="subtask-row">
+                            <input type="checkbox" class="subtask-check">
+                            <span class="subtask-title">タスクAPIのエンドポイント定義</span>
+                        </div>
+                        <div class="subtask-row">
+                            <input type="checkbox" class="subtask-check">
+                            <span class="subtask-title">コメントAPIのエンドポイント定義</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- コメント -->
+                <div class="task-detail-card">
+                    <div class="section-title">コメント</div>
+                    <div class="comment-list">
+                        <div class="comment-row">
+                            <div class="avatar" style="width:32px;height:32px;font-size:12px;flex-shrink:0;">山</div>
+                            <div class="comment-body">
+                                <div class="comment-header">
+                                    <span class="comment-author">山田 花子</span>
+                                    <span class="comment-time">2025/07/01 10:23</span>
+                                </div>
+                                <div class="comment-text">認証APIはJWT不使用でセッションベースで進める方針で確認取れました。Spring Securityの設定を先に固めてもらえると助かります。</div>
+                            </div>
+                        </div>
+                        <div class="comment-row">
+                            <div class="avatar" style="width:32px;height:32px;font-size:12px;flex-shrink:0;background:var(--warning-bg);color:var(--warning);">佐</div>
+                            <div class="comment-body">
+                                <div class="comment-header">
+                                    <span class="comment-author">佐藤 次郎</span>
+                                    <span class="comment-time">2025/07/02 14:05</span>
+                                </div>
+                                <div class="comment-text">タスクAPIについて、display_orderをDOUBLEで管理する部分の実装方針を教えてください。移動時の計算ロジックはどこに書きますか？</div>
+                            </div>
+                        </div>
+                        <div class="comment-row">
+                            <div class="avatar" style="width:32px;height:32px;font-size:12px;flex-shrink:0;">田</div>
+                            <div class="comment-body">
+                                <div class="comment-header">
+                                    <span class="comment-author">田中 太郎</span>
+                                    <span class="comment-time">2025/07/02 15:30</span>
+                                </div>
+                                <div class="comment-text">移動前後のdisplay_orderの中間値を取る形にします。ServiceLayerで計算してRepositoryに渡す予定です。</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- コメント投稿 -->
+                    <div class="comment-form">
+                        <div class="avatar" style="width:32px;height:32px;font-size:12px;flex-shrink:0;" th:text="${user.lastName.substring(0,1)}"></div>
+                        <textarea class="comment-input" placeholder="コメントを入力..."></textarea>
+                        <button class="btn btn-primary" style="width:auto;white-space:nowrap;align-self:flex-end;">投稿</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- サイドパネル -->
+            <div class="task-detail-side">
+                <div class="task-side-card">
+                    <div class="task-side-item">
+                        <div class="task-side-label">プロジェクト</div>
+                        <div class="task-side-value">
+                            <span class="task-project-tag" style="font-size:12px;">バックエンド開発</span>
+                        </div>
+                    </div>
+                    <div class="task-side-item">
+                        <div class="task-side-label">担当者</div>
+                        <div class="task-side-value">
+                            <div class="avatar" style="width:26px;height:26px;font-size:11px;">田</div>
+                            田中 太郎
+                        </div>
+                    </div>
+                    <div class="task-side-item">
+                        <div class="task-side-label">ラベル</div>
+                        <div class="task-side-value">
+                            <span class="badge" style="background:var(--bg-input);color:var(--text-secondary);border:0.5px solid var(--border);">設計</span>
+                        </div>
+                    </div>
+                    <div class="task-side-item">
+                        <div class="task-side-label">作成日</div>
+                        <div class="task-side-value" style="color:var(--text-secondary);">2025/06/25</div>
+                    </div>
+                    <div class="task-side-item">
+                        <div class="task-side-label">更新日</div>
+                        <div class="task-side-value" style="color:var(--text-secondary);">2025/07/02</div>
+                    </div>
+                </div>
+
+                <div class="task-side-card">
+                    <div class="section-title">ステータス変更</div>
+                    <select class="filter-select" style="width:100%;padding:8px 10px;">
+                        <option>TODO</option>
+                        <option selected>進行中</option>
+                        <option>完了</option>
+                    </select>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</div>
+</body>
+</html>

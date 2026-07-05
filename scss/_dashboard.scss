@@ -1,0 +1,554 @@
+// ============================================================
+// ダッシュボード
+// ============================================================
+
+.page-dashboard {
+  .widgets-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .widget {
+    background-color: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: $radius-card;
+    padding: 18px 20px;
+    position: relative;
+
+    &-label {
+      color: var(--text-muted);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    &-value {
+      color: var(--text-primary);
+      font-size: 30px;
+      font-weight: 500;
+    }
+
+    &-sub {
+      color: var(--text-secondary);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    &-wide { grid-column: span 2; }
+    &-full { grid-column: span 3; }
+  }
+
+  .progress-bar {
+    background-color: var(--border);
+    border-radius: 99px;
+    height: 4px;
+    margin-top: 12px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    background-color: var(--accent);
+    border-radius: 99px;
+    height: 100%;
+  }
+
+  // タスク一覧
+  .task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .task-row {
+    align-items: center;
+    background-color: var(--bg-input);
+    border-radius: $radius;
+    display: flex;
+    font-size: 13px;
+    gap: 10px;
+    padding: 9px 12px;
+  }
+
+  .task-title {
+    color: var(--text-primary);
+    flex: 1;
+
+    &.done {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+  }
+
+  .task-due {
+    color: var(--text-muted);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  // クイックアクション
+  .quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .quick-action-btn {
+    align-items: center;
+    background-color: var(--bg-input);
+    border: 0.5px solid var(--border);
+    border-radius: $radius;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    font-size: 13px;
+    gap: 10px;
+    padding: 10px 12px;
+    text-decoration: none;
+    transition: border-color 0.15s;
+
+    &:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  }
+
+  // アクティビティ
+  .activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 10px;
+  }
+
+  .activity-row {
+    align-items: flex-start;
+    display: flex;
+    gap: 10px;
+  }
+
+  .activity-content {
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+
+  .activity-time {
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-top: 2px;
+  }
+
+  // 統計
+  .stats-row {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 10px;
+  }
+
+  .stat-item {
+    background-color: var(--bg-input);
+    border-radius: $radius;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .stat-num {
+    color: var(--text-primary);
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  .stat-lbl {
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-top: 2px;
+  }
+
+  // ============================================================
+  // 編集モード
+  // ============================================================
+
+  // 編集モードバナー
+  .edit-banner {
+    align-items: center;
+    background: rgba(93, 202, 165, 0.08);
+    border-bottom: 0.5px solid var(--accent);
+    display: flex;
+    gap: 10px;
+    padding: 10px 24px;
+    margin: -24px -24px 24px;
+  }
+
+  .edit-banner-dot {
+    animation: edit-pulse 1.4s infinite;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+    height: 8px;
+    width: 8px;
+
+    @keyframes edit-pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.35; }
+    }
+  }
+
+  .edit-banner-text {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 500;
+    flex: 1;
+  }
+
+  .edit-banner-hint {
+    color: var(--text-muted);
+    font-size: 11px;
+  }
+
+  // 編集モード時のウィジェット共通
+  &.dashboard-editing .widget {
+    border: 1.5px dashed var(--border-strong);
+    cursor: grab;
+    transition: border-color 0.15s, opacity 0.15s;
+
+    &:hover { border-color: var(--accent); }
+
+    .widget-edit-bar  { display: flex; }
+    .widget-show-bar  { display: none; }
+  }
+
+  // 非表示ウィジェット（編集モード）
+  &.dashboard-editing .widget.widget-hidden {
+    opacity: 0.45;
+    border-style: dashed;
+    border-color: var(--border);
+
+    .widget-edit-bar  { display: none; }
+    .widget-show-bar  { display: flex; }
+
+    // コンテンツを薄く
+    .widget-label, .widget-value, .widget-sub,
+    .task-list, .quick-actions, .activity-list,
+    .stats-row, .progress-bar {
+      pointer-events: none;
+      user-select: none;
+    }
+  }
+
+  // 通常モード時は非表示ウィジェットを完全に隠す
+  .widget.widget-hidden { display: none; }
+  &.dashboard-editing .widget.widget-hidden { display: block; }
+
+  // ドラッグ中
+  .widget.widget-dragging {
+    opacity: 0.35;
+    cursor: grabbing;
+  }
+
+  // ドロップターゲット
+  .widget.widget-drag-over {
+    border-color: var(--accent) !important;
+    background-color: rgba(93, 202, 165, 0.05);
+  }
+
+  // 編集バー（通常モードでは非表示）
+  .widget-edit-bar {
+    align-items: center;
+    display: none;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    margin-top: -4px;
+  }
+
+  .widget-drag-handle {
+    color: var(--text-muted);
+    cursor: grab;
+    font-size: 18px;
+    line-height: 1;
+
+    &:active { cursor: grabbing; }
+  }
+
+  .widget-edit-actions {
+    align-items: center;
+    display: flex;
+    gap: 6px;
+  }
+
+  // サイズトグル
+  .size-toggle {
+    background: var(--bg-input);
+    border: 0.5px solid var(--border);
+    border-radius: 6px;
+    display: flex;
+    overflow: hidden;
+  }
+
+  .size-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 10px;
+    padding: 3px 8px;
+    transition: background 0.1s, color 0.1s;
+
+    &.active {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+  }
+
+  // × 非表示ボタン
+  .widget-remove-btn {
+    align-items: center;
+    background: rgba(232, 112, 110, 0.1);
+    border: 0.5px solid rgba(232, 112, 110, 0.25);
+    border-radius: 50%;
+    color: var(--danger);
+    cursor: pointer;
+    display: flex;
+    font-size: 12px;
+    height: 22px;
+    justify-content: center;
+    transition: background 0.15s;
+    width: 22px;
+
+    &:hover { background: rgba(232, 112, 110, 0.25); }
+  }
+
+  // 表示ボタン（非表示ウィジェット用）
+  .widget-show-bar {
+    display: none;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+
+  .widget-show-btn {
+    align-items: center;
+    background: rgba(93, 202, 165, 0.1);
+    border: 0.5px solid rgba(93, 202, 165, 0.3);
+    border-radius: 6px;
+    color: var(--accent);
+    cursor: pointer;
+    display: flex;
+    font-size: 12px;
+    gap: 4px;
+    padding: 5px 14px;
+    transition: background 0.15s;
+
+    &:hover { background: rgba(93, 202, 165, 0.2); }
+  }
+
+  // ウィジェット追加行
+  .add-widget-row {
+    align-items: center;
+    border: 1.5px dashed var(--border);
+    border-radius: $radius-card;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 13px;
+    gap: 8px;
+    grid-column: span 3;
+    justify-content: center;
+    padding: 18px;
+    transition: border-color 0.15s, color 0.15s;
+
+    &:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  }
+
+  // アクション追加ボタン（ウィジェット内）
+  .qa-add-btn {
+    align-items: center;
+    background: none;
+    border: 0.5px dashed var(--border-strong);
+    border-radius: $radius;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    font-size: 12px;
+    gap: 4px;
+    justify-content: center;
+    margin-top: 6px;
+    padding: 6px;
+    transition: border-color 0.15s, color 0.15s;
+    width: 100%;
+
+    &:hover { border-color: var(--accent); color: var(--accent); }
+  }
+
+  // ============================================================
+  // クイックアクション追加モーダル
+  // ============================================================
+  .qa-modal-overlay {
+    align-items: center;
+    background: rgba(0, 0, 0, 0.6);
+    bottom: 0;
+    justify-content: center;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 200;
+  }
+
+  .qa-modal {
+    background: var(--bg-secondary);
+    border: 0.5px solid var(--border);
+    border-radius: $radius-card;
+    display: flex;
+    flex-direction: column;
+    max-height: 80vh;
+    width: 460px;
+  }
+
+  .qa-modal-header {
+    align-items: center;
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 22px 14px;
+    flex-shrink: 0;
+  }
+
+  .qa-modal-title {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .qa-modal-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    padding: 2px;
+    transition: color 0.15s;
+
+    &:hover { color: var(--text-primary); }
+  }
+
+  .qa-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    padding: 16px 22px;
+  }
+
+  .qa-section-label {
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    margin-bottom: 2px;
+    margin-top: 10px;
+    text-transform: uppercase;
+
+    &:first-child { margin-top: 0; }
+  }
+
+  .qa-item {
+    align-items: center;
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border);
+    border-radius: $radius;
+    cursor: pointer;
+    display: flex;
+    gap: 12px;
+    padding: 11px 14px;
+    transition: border-color 0.15s, background 0.15s;
+    user-select: none;
+
+    &:hover { border-color: var(--border-strong); }
+
+    &.selected {
+      background: rgba(93, 202, 165, 0.06);
+      border-color: var(--accent);
+    }
+  }
+
+  .qa-item-icon {
+    align-items: center;
+    border-radius: $radius;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 15px;
+    height: 30px;
+    justify-content: center;
+    width: 30px;
+  }
+
+  .qa-item-info { flex: 1; }
+
+  .qa-item-name {
+    color: var(--text-primary);
+    font-size: 13px;
+  }
+
+  .qa-item-desc {
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-top: 1px;
+  }
+
+  .qa-check {
+    align-items: center;
+    border: 0.5px solid var(--border-strong);
+    border-radius: 50%;
+    color: transparent;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 10px;
+    height: 18px;
+    justify-content: center;
+    transition: all 0.15s;
+    width: 18px;
+
+    .selected & {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+  }
+
+  .qa-modal-footer {
+    align-items: center;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    flex-shrink: 0;
+    justify-content: space-between;
+    padding: 14px 22px;
+  }
+
+  .qa-selected-count {
+    color: var(--text-muted);
+    font-size: 12px;
+
+    span { color: var(--accent); font-weight: 500; }
+  }
+
+  .qa-modal-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .drag-hint {
+    align-items: center;
+    color: var(--text-muted);
+    display: flex;
+    font-size: 11px;
+    justify-content: center;
+    margin-top: 16px;
+    gap: 6px;
+  }
+}

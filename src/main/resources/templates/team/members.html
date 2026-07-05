@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/head :: head('メンバー管理')}"></head>
+<body>
+<div class="layout">
+
+    <th:block th:replace="~{layout/sidebar :: sidebar(${team}, ${user})}"></th:block>
+
+    <main class="main page-team">
+        <div class="topbar">
+            <div class="topbar-title" th:text="${team.name} + ' - メンバー管理'"></div>
+            <div class="topbar-right">
+                <div class="avatar" th:text="${user.lastName.substring(0,1)}"></div>
+            </div>
+        </div>
+
+        <!-- メンバー一覧 -->
+        <div class="member-list">
+            <div class="member-list-header">
+                <span>メンバー</span>
+                <span>ロール</span>
+                <span>参加日</span>
+                <span></span>
+            </div>
+
+            <div class="member-row">
+                <div class="member-info">
+                    <div class="avatar">田</div>
+                    <div>
+                        <div class="member-name">田中 太郎</div>
+                        <div class="member-login-id">@tanaka_taro</div>
+                    </div>
+                </div>
+                <div><span class="role-badge role-owner">OWNER</span></div>
+                <div class="member-joined">2025/06/01</div>
+                <div class="member-actions"></div>
+            </div>
+
+            <div class="member-row">
+                <div class="member-info">
+                    <div class="avatar" style="background-color:var(--success-bg);color:var(--success);">山</div>
+                    <div>
+                        <div class="member-name">山田 花子</div>
+                        <div class="member-login-id">@yamada_hanako</div>
+                    </div>
+                </div>
+                <div><span class="role-badge role-admin">ADMIN</span></div>
+                <div class="member-joined">2025/06/05</div>
+                <div class="member-actions">
+                    <button class="icon-btn" title="除名">✕</button>
+                </div>
+            </div>
+
+            <div class="member-row">
+                <div class="member-info">
+                    <div class="avatar" style="background-color:var(--warning-bg);color:var(--warning);">佐</div>
+                    <div>
+                        <div class="member-name">佐藤 次郎</div>
+                        <div class="member-login-id">@sato_jiro</div>
+                    </div>
+                </div>
+                <div><span class="role-badge role-member">MEMBER</span></div>
+                <div class="member-joined">2025/06/10</div>
+                <div class="member-actions">
+                    <button class="icon-btn" title="除名">✕</button>
+                </div>
+            </div>
+
+            <div class="member-row">
+                <div class="member-info">
+                    <div class="avatar" style="background-color:#2a1a3a;color:#c088f0;">鈴</div>
+                    <div>
+                        <div class="member-name">鈴木 三郎</div>
+                        <div class="member-login-id">@suzuki_saburo</div>
+                    </div>
+                </div>
+                <div><span class="role-badge role-member">MEMBER</span></div>
+                <div class="member-joined">2025/06/20</div>
+                <div class="member-actions">
+                    <button class="icon-btn" title="除名">✕</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 招待フォーム -->
+        <div class="invite-section">
+            <div class="invite-title">メンバーを招待</div>
+            <div class="invite-form">
+                <input type="text" placeholder="ログインIDで検索" autocomplete="off">
+                <button class="btn btn-primary" style="width:auto;white-space:nowrap;">招待メールを送信</button>
+            </div>
+        </div>
+
+    </main>
+
+</div>
+</body>
+</html>

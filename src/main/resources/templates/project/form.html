@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/head :: head('プロジェクト作成')}"></head>
+<body>
+<div class="layout">
+
+    <th:block th:replace="~{layout/sidebar :: sidebar(${team}, ${user})}"></th:block>
+
+    <main class="main page-project">
+        <div class="topbar">
+            <div style="display:flex;align-items:center;gap:12px;">
+                <a th:href="@{/dashboard/teams/{id}/projects(id=${team.id})}"
+                   style="color:var(--text-muted);font-size:13px;">← プロジェクト一覧</a>
+                <div class="topbar-title">プロジェクトを作成</div>
+            </div>
+            <div class="topbar-right">
+                <div class="avatar" th:text="${user.lastName.substring(0,1)}"></div>
+            </div>
+        </div>
+
+        <form>
+            <div class="project-form-layout">
+
+                <div class="project-form-main">
+
+                    <div class="form-group">
+                        <label class="form-label">プロジェクト名 *</label>
+                        <input type="text" placeholder="プロジェクト名を入力" autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">説明</label>
+                        <textarea style="resize:vertical;min-height:100px;" placeholder="プロジェクトの概要を入力..."></textarea>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label class="form-label">開始日</label>
+                            <input type="date">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">期限日</label>
+                            <input type="date">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">ステータス</label>
+                        <select>
+                            <option value="ACTIVE">進行中</option>
+                            <option value="PLANNING">計画中</option>
+                            <option value="ARCHIVED">完了</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <a th:href="@{/dashboard/teams/{id}/projects(id=${team.id})}"
+                           class="btn btn-secondary">キャンセル</a>
+                        <button type="submit" class="btn btn-primary" style="width:auto;">作成する</button>
+                    </div>
+
+                </div>
+
+                <div class="project-form-side">
+
+                    <div class="form-group">
+                        <label class="form-label">メンバーを追加</label>
+                        <input type="text" placeholder="名前で検索..." autocomplete="off">
+                        <div class="member-search-hint">チームメンバーから追加できます</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">追加済みメンバー</label>
+                        <div class="member-list">
+                            <div class="member-row">
+                                <div class="avatar" style="width:28px;height:28px;font-size:11px;" th:text="${user.lastName.substring(0,1)}"></div>
+                                <span style="font-size:13px;" th:text="${user.lastName} + ' ' + ${user.firstName}"></span>
+                                <span class="badge" style="margin-left:auto;background:var(--accent-bg);color:var(--accent);font-size:10px;">OWNER</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </form>
+    </main>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,185 @@
+// ============================================================
+// チーム（メンバー管理・作成フォーム）
+// ============================================================
+
+.page-team {
+  .team-header {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  // メンバー一覧
+  .member-list {
+    background-color: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: $radius-card;
+    overflow: hidden;
+
+    &-header {
+      border-bottom: 0.5px solid var(--border);
+      color: var(--text-muted);
+      display: grid;
+      font-size: 11px;
+      grid-template-columns: 2fr 1fr 1fr 80px;
+      letter-spacing: 0.05em;
+      padding: 10px 20px;
+      text-transform: uppercase;
+    }
+  }
+
+  .member-row {
+    align-items: center;
+    border-bottom: 0.5px solid var(--border);
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 80px;
+    padding: 14px 20px;
+    transition: background-color 0.1s;
+
+    &:last-child { border-bottom: none; }
+    &:hover { background-color: var(--bg-input); }
+  }
+
+  .member-info {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+  }
+
+  .member-name {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .member-login-id {
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-top: 2px;
+  }
+
+  .role-badge {
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    width: fit-content;
+
+    &.role-owner  { background-color: var(--accent-bg); color: var(--accent); }
+    &.role-admin  { background-color: var(--warning-bg); color: var(--warning); }
+    &.role-member { background-color: var(--bg-input); color: var(--text-secondary); border: 0.5px solid var(--border); }
+  }
+
+  .member-joined {
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  .member-actions {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .icon-btn {
+    align-items: center;
+    background: none;
+    border: none;
+    border-radius: $radius;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    padding: 4px 6px;
+    transition: color 0.15s;
+
+    &:hover { color: var(--danger); }
+  }
+
+  // 招待セクション
+  .invite-section {
+    @extend .card;
+    margin-top: 16px;
+  }
+
+  .invite-title {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .invite-form {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+
+    input { flex: 1; }
+  }
+
+  // チーム作成フォーム
+  .team-form-layout {
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+  }
+
+  .team-form-section-title {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .team-invite-row {
+    display: flex;
+    gap: 8px;
+
+    input { flex: 1; }
+  }
+
+  .team-member-list {
+    display: flex;
+    flex-direction: column;
+    border: 0.5px solid var(--border);
+    border-radius: $radius;
+    overflow: hidden;
+  }
+
+  .team-member-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--bg-input);
+    border-bottom: 0.5px solid var(--border);
+
+    &:last-child { border-bottom: none; }
+  }
+
+  .team-member-info { flex: 1; }
+  .team-member-name { font-size: 13px; color: var(--text-primary); }
+  .team-member-id   { font-size: 11px; color: var(--text-muted); }
+
+  .team-badge-owner {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--accent-bg);
+    color: var(--accent);
+  }
+
+  .team-form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    padding-top: 8px;
+    border-top: 0.5px solid var(--border);
+  }
+}

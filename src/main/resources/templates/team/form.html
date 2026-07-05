@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/head :: head('チームを作成')}"></head>
+<body>
+<div class="layout">
+
+    <th:block th:replace="~{layout/sidebar :: sidebar(${team}, ${user})}"></th:block>
+
+    <main class="main page-team">
+        <div class="topbar">
+            <div class="topbar-title">チームを作成</div>
+            <div class="topbar-right">
+                <div class="avatar" th:text="${user.lastName.substring(0,1)}"></div>
+            </div>
+        </div>
+
+        <form>
+            <div class="team-form-layout">
+
+                <div class="card">
+                    <div class="team-form-section-title">基本情報</div>
+
+                    <div class="form-group">
+                        <label class="form-label">チーム名 *</label>
+                        <input type="text" placeholder="例: 開発チームA" autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">説明</label>
+                        <textarea style="resize:vertical;min-height:90px;" placeholder="チームの目的や概要を入力..."></textarea>
+                    </div>
+
+                    <div class="team-form-section-title" style="margin-top:8px;">メンバーを追加</div>
+
+                    <div class="form-group">
+                        <label class="form-label">ユーザー検索</label>
+                        <div class="team-invite-row">
+                            <input type="text" placeholder="ユーザー名で検索..." autocomplete="off">
+                            <button type="button" class="btn btn-secondary" style="width:auto;white-space:nowrap;">追加</button>
+                        </div>
+                    </div>
+
+                    <div class="team-member-list">
+                        <div class="team-member-row">
+                            <div class="avatar" style="width:28px;height:28px;font-size:11px;" th:text="${user.lastName.substring(0,1)}"></div>
+                            <div class="team-member-info">
+                                <div class="team-member-name" th:text="${user.lastName + ' ' + user.firstName}"></div>
+                                <div class="team-member-id" th:text="${user.loginId}"></div>
+                            </div>
+                            <span class="team-badge-owner">OWNER</span>
+                        </div>
+                    </div>
+
+                    <div class="team-form-actions">
+                        <a th:href="@{/dashboard/teams/{id}(id=${team.id})}" class="btn btn-secondary">キャンセル</a>
+                        <button type="submit" class="btn btn-primary" style="width:auto;">チームを作成</button>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </main>
+
+</div>
+</body>
+</html>

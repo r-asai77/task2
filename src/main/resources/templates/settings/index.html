@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/head :: head('設定')}"></head>
+<body>
+<div class="layout">
+
+    <th:block th:replace="~{layout/sidebar :: sidebar(${team}, ${user})}"></th:block>
+
+    <main class="main page-settings">
+        <div class="topbar">
+            <div class="topbar-title">設定</div>
+            <div class="topbar-right">
+                <div class="avatar" th:text="${user.lastName.substring(0,1)}"></div>
+            </div>
+        </div>
+
+        <!-- タブナビ -->
+        <div class="settings-tabs">
+            <button class="settings-tab active" data-tab="notification">通知</button>
+            <button class="settings-tab" data-tab="display">表示</button>
+            <button class="settings-tab" data-tab="members">メンバー</button>
+            <button class="settings-tab settings-tab-danger" data-tab="danger">危険な操作</button>
+        </div>
+
+        <!-- 通知設定 -->
+        <div class="settings-panel card" id="tab-notification">
+            <div class="settings-section-title">通知設定</div>
+
+            <div class="settings-row">
+                <div>
+                    <div class="settings-row-label">タスクのアサイン</div>
+                    <div class="settings-row-sub">自分にタスクが割り当てられたとき</div>
+                </div>
+                <div class="toggle on"></div>
+            </div>
+            <div class="settings-row">
+                <div>
+                    <div class="settings-row-label">コメントの通知</div>
+                    <div class="settings-row-sub">自分のタスクにコメントが付いたとき</div>
+                </div>
+                <div class="toggle on"></div>
+            </div>
+            <div class="settings-row">
+                <div>
+                    <div class="settings-row-label">期限アラート</div>
+                    <div class="settings-row-sub">期限の何日前に通知するか</div>
+                </div>
+                <div class="settings-row-right">
+                    <select>
+                        <option>3日前</option>
+                        <option>1日前</option>
+                        <option>当日</option>
+                    </select>
+                    <div class="toggle on"></div>
+                </div>
+            </div>
+            <div class="settings-row">
+                <div>
+                    <div class="settings-row-label">チーム招待</div>
+                    <div class="settings-row-sub">チームへの招待が届いたとき</div>
+                </div>
+                <div class="toggle on"></div>
+            </div>
+            <div class="settings-row">
+                <div>
+                    <div class="settings-row-label">メール通知</div>
+                    <div class="settings-row-sub">上記の通知をメールでも受け取る</div>
+                </div>
+                <div class="toggle"></div>
+            </div>
+        </div>
+
+        <!-- 表示設定 -->
+        <div class="settings-panel card" id="tab-display" style="display:none;">
+            <div class="settings-section-title">表示設定</div>
+
+            <div class="settings-row">
+                <div class="settings-row-label">言語</div>
+                <select>
+                    <option>日本語</option>
+                    <option>English</option>
+                </select>
+            </div>
+            <div class="settings-row">
+                <div class="settings-row-label">タスク一覧のデフォルト表示</div>
+                <select>
+                    <option>カンバン</option>
+                    <option>リスト</option>
+                </select>
+            </div>
+            <div class="settings-row">
+                <div>
+                    <div class="settings-row-label">完了タスクを表示</div>
+                    <div class="settings-row-sub">カンバンで完了列を常に表示する</div>
+                </div>
+                <div class="toggle on"></div>
+            </div>
+        </div>
+
+        <!-- チームメンバー -->
+        <div class="settings-panel card" id="tab-members" style="display:none;">
+            <div class="settings-members-header">
+                <div class="settings-section-title">チームメンバー</div>
+            </div>
+
+            <div class="settings-member-row">
+                <div class="avatar" style="width:28px;height:28px;font-size:11px;"
+                     th:text="${user.lastName.substring(0,1)}"></div>
+                <div class="settings-member-row-info">
+                    <div class="settings-member-row-name" th:text="${user.lastName + ' ' + user.firstName}"></div>
+                    <div class="settings-member-row-id" th:text="${user.loginId}"></div>
+                </div>
+                <span class="settings-badge settings-badge-owner">OWNER</span>
+            </div>
+            <div class="settings-member-row">
+                <div class="avatar" style="width:28px;height:28px;font-size:11px;background:var(--warning-bg);color:var(--warning);">山</div>
+                <div class="settings-member-row-info">
+                    <div class="settings-member-row-name">山田 花子</div>
+                    <div class="settings-member-row-id">yamada.h</div>
+                </div>
+                <span class="settings-badge settings-badge-member">MEMBER</span>
+                <button class="btn btn-secondary settings-remove-btn">削除</button>
+            </div>
+            <div class="settings-member-row">
+                <div class="avatar" style="width:28px;height:28px;font-size:11px;background:var(--danger-bg);color:var(--danger);">佐</div>
+                <div class="settings-member-row-info">
+                    <div class="settings-member-row-name">佐藤 次郎</div>
+                    <div class="settings-member-row-id">sato.j</div>
+                </div>
+                <span class="settings-badge settings-badge-member">MEMBER</span>
+                <button class="btn btn-secondary settings-remove-btn">削除</button>
+            </div>
+
+            <div class="settings-invite-row">
+                <input type="text" placeholder="ユーザー名で検索..." autocomplete="off">
+                <button class="btn btn-primary settings-invite-btn">招待を送る</button>
+            </div>
+        </div>
+
+        <!-- 危険な操作 -->
+        <div class="settings-panel card settings-danger-card" id="tab-danger" style="display:none;">
+            <div class="settings-section-title settings-section-title-danger">危険な操作</div>
+            <div class="settings-row">
+                <div>
+                    <div class="settings-row-label">チームを削除</div>
+                    <div class="settings-row-sub">全てのプロジェクト・タスクが削除されます。この操作は取り消せません。</div>
+                </div>
+                <button class="btn settings-danger-btn">チームを削除</button>
+            </div>
+        </div>
+
+    </main>
+
+</div>
+<script th:src="@{/js/settings.js}"></script>
+</body>
+</html>

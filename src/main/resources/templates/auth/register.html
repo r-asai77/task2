@@ -1,13 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>新規登録 - TaskBoard</title>
-    <link rel="stylesheet" th:href="@{/css/theme.css}">
-    <link rel="stylesheet" th:href="@{/css/auth.css}">
-</head>
-<body>
+<head th:replace="~{layout/head :: head('新規登録')}"></head>
+<body class="page-auth">
 <div class="auth-wrapper">
     <div class="auth-box">
         <div class="auth-logo">TaskBoard</div>

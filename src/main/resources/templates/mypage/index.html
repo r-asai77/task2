@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/head :: head('マイページ')}"></head>
+<body>
+<div class="layout">
+
+    <th:block th:replace="~{layout/sidebar :: sidebar(${team}, ${user})}"></th:block>
+
+    <main class="main page-mypage">
+        <div class="topbar">
+            <div class="topbar-title">マイページ</div>
+            <div class="topbar-right">
+                <div class="avatar" th:text="${user.lastName.substring(0,1)}"></div>
+            </div>
+        </div>
+
+        <div class="mypage-content">
+
+            <!-- プロフィールヘッダー -->
+            <div class="mypage-header card">
+                <div class="mypage-avatar-lg" th:text="${user.lastName.substring(0,1)}"></div>
+                <div class="mypage-header-info">
+                    <div class="mypage-fullname" th:text="${user.lastName + ' ' + user.firstName}"></div>
+                    <div class="mypage-loginid" th:text="${user.loginId}"></div>
+                </div>
+                <a th:href="@{/dashboard/teams/{id}/mypage/edit(id=${team.id})}" class="btn btn-secondary mypage-edit-btn">
+                    編集
+                </a>
+            </div>
+
+            <div class="mypage-grid">
+
+                <!-- 基本情報 -->
+                <div class="card">
+                    <div class="mypage-section-header">
+                        <div class="mypage-section-title">基本情報</div>
+                    </div>
+                    <div class="mypage-field">
+                        <div class="mypage-field-label">氏名</div>
+                        <div class="mypage-field-value" th:text="${user.lastName + ' ' + user.firstName}"></div>
+                    </div>
+                    <div class="mypage-field">
+                        <div class="mypage-field-label">ログインID</div>
+                        <div class="mypage-field-value" th:text="${user.loginId}"></div>
+                    </div>
+                    <div class="mypage-field">
+                        <div class="mypage-field-label">メールアドレス</div>
+                        <div class="mypage-field-value" th:text="${user.email}"></div>
+                    </div>
+                    <div class="mypage-field">
+                        <div class="mypage-field-label">電話番号</div>
+                        <div class="mypage-field-value text-muted"
+                             th:text="${user.phone != null and !user.phone.isEmpty()} ? ${user.phone} : '未設定'"></div>
+                    </div>
+                </div>
+
+                <!-- セキュリティ -->
+                <div class="card">
+                    <div class="mypage-section-header">
+                        <div class="mypage-section-title">セキュリティ</div>
+                    </div>
+                    <div class="mypage-security-row">
+                        <div>
+                            <div class="mypage-security-label">パスワード</div>
+                            <div class="mypage-security-sub">定期的な変更を推奨します</div>
+                        </div>
+                        <a th:href="@{/dashboard/teams/{id}/mypage/password(id=${team.id})}" class="mypage-link">変更</a>
+                    </div>
+                    <div class="mypage-security-row">
+                        <div>
+                            <div class="mypage-security-label">2段階認証</div>
+                            <div class="mypage-security-sub">現在: 無効</div>
+                        </div>
+                        <a href="#" class="mypage-link">有効にする</a>
+                    </div>
+                    <div class="mypage-danger-area">
+                        <a href="#" class="mypage-danger-link">アカウントを削除</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 参加チーム -->
+            <div class="card">
+                <div class="mypage-section-title">参加チーム</div>
+                <div class="mypage-team-tags">
+                    <span class="mypage-team-tag">開発チームA</span>
+                    <span class="mypage-team-tag">デザインチーム</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</div>
+</body>
+</html>

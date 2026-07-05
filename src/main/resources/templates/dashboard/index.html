@@ -1,35 +1,51 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ダッシュボード - TaskBoard</title>
-    <link rel="stylesheet" th:href="@{/css/theme.css}">
-    <link rel="stylesheet" th:href="@{/css/layout.css}">
-    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
-</head>
+<head th:replace="~{layout/head :: head('ダッシュボード')}"></head>
 <body>
 <div class="layout">
 
     <th:block th:replace="~{layout/sidebar :: sidebar(${team}, ${user})}"></th:block>
 
-    <main class="main">
+    <main class="main page-dashboard">
+
+        <!-- 編集モードバナー -->
+        <div id="edit-banner" class="edit-banner" style="display:none;">
+            <div class="edit-banner-dot"></div>
+            <div class="edit-banner-text">編集モード</div>
+            <div class="edit-banner-hint">ドラッグで並べ替え　× で非表示</div>
+            <button id="btn-edit-cancel" class="btn btn-secondary" style="width:auto;">キャンセル</button>
+            <button id="btn-edit-done" class="btn btn-primary" style="width:auto;">完了</button>
+        </div>
+
         <!-- トップバー -->
         <div class="topbar">
             <div class="topbar-title"
                  th:text="'おはようございます、' + ${user.lastName} + ${user.firstName} + 'さん'">
             </div>
             <div class="topbar-right">
-                <button class="btn btn-secondary">ウィジェットを編集</button>
+                <button id="btn-edit-widget" class="btn btn-secondary" style="width:auto;">ウィジェットを編集</button>
                 <div class="avatar" th:text="${user.lastName.substring(0,1)}"></div>
             </div>
         </div>
 
         <!-- ウィジェットグリッド -->
-        <div class="widgets-grid">
+        <div class="widgets-grid" id="widgets-grid">
 
             <!-- 担当タスク -->
-            <div class="widget">
+            <div class="widget" data-widget-id="my-tasks">
+                <div class="widget-edit-bar">
+                    <div class="widget-drag-handle"><i class="ti ti-grip-vertical" aria-hidden="true"></i></div>
+                    <div class="widget-edit-actions">
+                        <div class="size-toggle">
+                            <button class="size-btn active" data-size="small">小</button>
+                            <button class="size-btn" data-size="wide">中</button>
+                        </div>
+                        <button class="widget-remove-btn" aria-label="非表示にする"><i class="ti ti-x"></i></button>
+                    </div>
+                </div>
+                <div class="widget-show-bar">
+                    <button class="widget-show-btn" aria-label="表示する"><i class="ti ti-plus"></i> 表示</button>
+                </div>
                 <div class="widget-label">担当タスク</div>
                 <div class="widget-value">12</div>
                 <div class="widget-sub">うち期限間近 <span class="text-danger">3件</span></div>
@@ -40,24 +56,64 @@
             </div>
 
             <!-- 今週の完了 -->
-            <div class="widget">
+            <div class="widget" data-widget-id="weekly-done">
+                <div class="widget-edit-bar">
+                    <div class="widget-drag-handle"><i class="ti ti-grip-vertical" aria-hidden="true"></i></div>
+                    <div class="widget-edit-actions">
+                        <div class="size-toggle">
+                            <button class="size-btn active" data-size="small">小</button>
+                            <button class="size-btn" data-size="wide">中</button>
+                        </div>
+                        <button class="widget-remove-btn" aria-label="非表示にする"><i class="ti ti-x"></i></button>
+                    </div>
+                </div>
+                <div class="widget-show-bar">
+                    <button class="widget-show-btn" aria-label="表示する"><i class="ti ti-plus"></i> 表示</button>
+                </div>
                 <div class="widget-label">今週の完了</div>
                 <div class="widget-value">7</div>
                 <div class="widget-sub">先週比 <span class="text-success">+2件</span></div>
             </div>
 
             <!-- クイックアクション -->
-            <div class="widget">
-                <div class="widget-label">クイックアクション</div>
-                <div class="quick-actions">
-                    <a href="#" class="quick-action-btn">＋ タスクを作成</a>
-                    <a href="#" class="quick-action-btn">＋ プロジェクトを作成</a>
-                    <a href="#" class="quick-action-btn">＋ チームを作成</a>
+            <div class="widget" data-widget-id="quick-actions">
+                <div class="widget-edit-bar">
+                    <div class="widget-drag-handle"><i class="ti ti-grip-vertical" aria-hidden="true"></i></div>
+                    <div class="widget-edit-actions">
+                        <div class="size-toggle">
+                            <button class="size-btn active" data-size="small">小</button>
+                            <button class="size-btn" data-size="wide">中</button>
+                        </div>
+                        <button class="widget-remove-btn" aria-label="非表示にする"><i class="ti ti-x"></i></button>
+                    </div>
                 </div>
+                <div class="widget-show-bar">
+                    <button class="widget-show-btn" aria-label="表示する"><i class="ti ti-plus"></i> 表示</button>
+                </div>
+                <div class="widget-label">クイックアクション</div>
+                <div class="quick-actions" id="quick-actions-list">
+                    <a th:href="@{/dashboard/teams/{id}/projects/1/tasks/new(id=${team.id})}" class="quick-action-btn" data-qa-id="create-task">＋ タスクを作成</a>
+                    <a th:href="@{/dashboard/teams/{id}/projects/new(id=${team.id})}" class="quick-action-btn" data-qa-id="create-project">＋ プロジェクトを作成</a>
+                </div>
+                <button id="btn-add-quick-action" class="qa-add-btn">＋ アクションを追加</button>
             </div>
 
             <!-- 期限間近のタスク -->
-            <div class="widget widget-wide">
+            <div class="widget widget-wide" data-widget-id="due-tasks">
+                <div class="widget-edit-bar">
+                    <div class="widget-drag-handle"><i class="ti ti-grip-vertical" aria-hidden="true"></i></div>
+                    <div class="widget-edit-actions">
+                        <div class="size-toggle">
+                            <button class="size-btn" data-size="small">小</button>
+                            <button class="size-btn active" data-size="wide">中</button>
+                            <button class="size-btn" data-size="full">全幅</button>
+                        </div>
+                        <button class="widget-remove-btn" aria-label="非表示にする"><i class="ti ti-x"></i></button>
+                    </div>
+                </div>
+                <div class="widget-show-bar">
+                    <button class="widget-show-btn" aria-label="表示する"><i class="ti ti-plus"></i> 表示</button>
+                </div>
                 <div class="widget-label">期限間近のタスク</div>
                 <div class="task-list">
                     <div class="task-row">
@@ -84,7 +140,20 @@
             </div>
 
             <!-- 最近のアクティビティ -->
-            <div class="widget">
+            <div class="widget" data-widget-id="activity">
+                <div class="widget-edit-bar">
+                    <div class="widget-drag-handle"><i class="ti ti-grip-vertical" aria-hidden="true"></i></div>
+                    <div class="widget-edit-actions">
+                        <div class="size-toggle">
+                            <button class="size-btn active" data-size="small">小</button>
+                            <button class="size-btn" data-size="wide">中</button>
+                        </div>
+                        <button class="widget-remove-btn" aria-label="非表示にする"><i class="ti ti-x"></i></button>
+                    </div>
+                </div>
+                <div class="widget-show-bar">
+                    <button class="widget-show-btn" aria-label="表示する"><i class="ti ti-plus"></i> 表示</button>
+                </div>
                 <div class="widget-label">最近のアクティビティ</div>
                 <div class="activity-list">
                     <div class="activity-row">
@@ -112,7 +181,21 @@
             </div>
 
             <!-- チーム統計 -->
-            <div class="widget widget-full">
+            <div class="widget widget-full" data-widget-id="team-stats">
+                <div class="widget-edit-bar">
+                    <div class="widget-drag-handle"><i class="ti ti-grip-vertical" aria-hidden="true"></i></div>
+                    <div class="widget-edit-actions">
+                        <div class="size-toggle">
+                            <button class="size-btn" data-size="small">小</button>
+                            <button class="size-btn" data-size="wide">中</button>
+                            <button class="size-btn active" data-size="full">全幅</button>
+                        </div>
+                        <button class="widget-remove-btn" aria-label="非表示にする"><i class="ti ti-x"></i></button>
+                    </div>
+                </div>
+                <div class="widget-show-bar">
+                    <button class="widget-show-btn" aria-label="表示する"><i class="ti ti-plus"></i> 表示</button>
+                </div>
                 <div class="widget-label">チーム統計</div>
                 <div class="stats-row">
                     <div class="stat-item">
@@ -134,11 +217,112 @@
                 </div>
             </div>
 
+            <!-- ウィジェット追加行（編集モード時のみ表示） -->
+            <div id="add-widget-row" class="add-widget-row" style="display:none;">
+                <i class="ti ti-plus" aria-hidden="true"></i> ウィジェットを追加
+            </div>
+
         </div>
 
         <div class="drag-hint">ウィジェットはドラッグ&ドロップで並べ替えられます</div>
+
+        <!-- クイックアクション追加モーダル -->
+<div id="qa-modal-overlay" class="qa-modal-overlay" style="display:none;">
+    <div class="qa-modal">
+        <div class="qa-modal-header">
+            <div class="qa-modal-title">クイックアクションを追加</div>
+            <button id="qa-modal-close" class="qa-modal-close" aria-label="閉じる">
+                <i class="ti ti-x"></i>
+            </button>
+        </div>
+
+        <div class="qa-modal-body">
+            <div class="qa-section-label">タスク</div>
+
+            <div class="qa-item" data-qa-id="create-task" data-qa-label="＋ タスクを作成" data-qa-href="/dashboard/teams/__teamId__/projects/1/tasks/new">
+                <div class="qa-item-icon" style="background:rgba(42,106,74,0.3);">
+                    <i class="ti ti-circle-plus" style="color:var(--accent);" aria-hidden="true"></i>
+                </div>
+                <div class="qa-item-info">
+                    <div class="qa-item-name">タスクを作成</div>
+                    <div class="qa-item-desc">新しいタスクをすばやく追加</div>
+                </div>
+                <div class="qa-check"><i class="ti ti-check"></i></div>
+            </div>
+
+            <div class="qa-item" data-qa-id="today-tasks" data-qa-label="今日の期限タスク" data-qa-href="/dashboard/teams/__teamId__/tasks?due=today">
+                <div class="qa-item-icon" style="background:rgba(74,58,24,0.4);">
+                    <i class="ti ti-calendar-stats" style="color:var(--warning);" aria-hidden="true"></i>
+                </div>
+                <div class="qa-item-info">
+                    <div class="qa-item-name">今日の期限タスクを確認</div>
+                    <div class="qa-item-desc">期限が今日のタスク一覧を開く</div>
+                </div>
+                <div class="qa-check"><i class="ti ti-check"></i></div>
+            </div>
+
+            <div class="qa-item" data-qa-id="overdue-tasks" data-qa-label="期限切れタスク" data-qa-href="/dashboard/teams/__teamId__/tasks?due=overdue">
+                <div class="qa-item-icon" style="background:rgba(90,32,32,0.4);">
+                    <i class="ti ti-clock-exclamation" style="color:var(--danger);" aria-hidden="true"></i>
+                </div>
+                <div class="qa-item-info">
+                    <div class="qa-item-name">期限切れタスクを確認</div>
+                    <div class="qa-item-desc">期限を過ぎたタスクを一覧表示</div>
+                </div>
+                <div class="qa-check"><i class="ti ti-check"></i></div>
+            </div>
+
+            <div class="qa-section-label">プロジェクト</div>
+
+            <div class="qa-item" data-qa-id="create-project" data-qa-label="＋ プロジェクトを作成" data-qa-href="/dashboard/teams/__teamId__/projects/new">
+                <div class="qa-item-icon" style="background:rgba(42,74,106,0.35);">
+                    <i class="ti ti-folder-plus" style="color:#5d9aca;" aria-hidden="true"></i>
+                </div>
+                <div class="qa-item-info">
+                    <div class="qa-item-name">プロジェクトを作成</div>
+                    <div class="qa-item-desc">新しいプロジェクトを開始</div>
+                </div>
+                <div class="qa-check"><i class="ti ti-check"></i></div>
+            </div>
+
+            <div class="qa-item" data-qa-id="open-kanban" data-qa-label="カンバンを開く" data-qa-href="/dashboard/teams/__teamId__/projects/1/kanban">
+                <div class="qa-item-icon" style="background:rgba(42,74,106,0.2);">
+                    <i class="ti ti-layout-kanban" style="color:#5d9aca;" aria-hidden="true"></i>
+                </div>
+                <div class="qa-item-info">
+                    <div class="qa-item-name">カンバンを開く</div>
+                    <div class="qa-item-desc">直近のプロジェクトのカンバン画面</div>
+                </div>
+                <div class="qa-check"><i class="ti ti-check"></i></div>
+            </div>
+
+            <div class="qa-section-label">チーム</div>
+
+            <div class="qa-item" data-qa-id="invite-member" data-qa-label="メンバーを招待" data-qa-href="/dashboard/teams/__teamId__/members">
+                <div class="qa-item-icon" style="background:rgba(74,24,74,0.3);">
+                    <i class="ti ti-user-plus" style="color:#b06ec9;" aria-hidden="true"></i>
+                </div>
+                <div class="qa-item-info">
+                    <div class="qa-item-name">メンバーを招待</div>
+                    <div class="qa-item-desc">チームに新しいメンバーを追加</div>
+                </div>
+                <div class="qa-check"><i class="ti ti-check"></i></div>
+            </div>
+        </div>
+
+        <div class="qa-modal-footer">
+            <div class="qa-selected-count"><span id="qa-count">0</span> 件選択中</div>
+            <div class="qa-modal-actions">
+                <button id="qa-modal-cancel" class="btn btn-secondary" style="width:auto;">キャンセル</button>
+                <button id="qa-modal-add" class="btn btn-primary" style="width:auto;">追加</button>
+            </div>
+        </div>
+    </div>
+</div>
+
     </main>
 
 </div>
+<script th:src="@{/js/dashboard.js}"></script>
 </body>
 </html>
