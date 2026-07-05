@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside class="sidebar" th:fragment="sidebar(team, user)">
+    <div class="sidebar-logo">TaskBoard</div>
+
+    <a th:href="@{/dashboard/teams/{id}(id=${team.id})}" class="sidebar-item active">
+        ホーム
+    </a>
+    <a href="#" class="sidebar-item">通知</a>
+    <a href="#" class="sidebar-item">マイページ</a>
+
+    <div class="sidebar-section">マイチーム</div>
+    <a th:href="@{/dashboard/teams/{id}(id=${team.id})}" class="sidebar-item">
+        <span class="sidebar-team-dot" style="background-color: var(--accent);"></span>
+        <span th:text="${user.lastName + user.firstName + 'のマイチーム'}"></span>
+    </a>
+
+    <div class="sidebar-section">チーム</div>
+    <a href="#" class="sidebar-item">
+        <span class="sidebar-team-dot" style="background-color: #5DCAA5;"></span>
+        開発チーム
+    </a>
+    <a href="#" class="sidebar-item">
+        <span class="sidebar-team-dot" style="background-color: #ED93B1;"></span>
+        デザインチーム
+    </a>
+
+    <div class="sidebar-bottom">
+        <a href="#" class="sidebar-item">設定</a>
+        <a th:href="@{/logout}" class="sidebar-item">ログアウト</a>
+    </div>
+</aside>
+</body>
+</html>

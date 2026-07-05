@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ダッシュボード - TaskBoard</title>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+<div class="layout">
+
+    <th:block th:replace="~{layout/sidebar :: sidebar(${team}, ${user})}"></th:block>
+
+    <main class="main">
+        <!-- トップバー -->
+        <div class="topbar">
+            <div class="topbar-title"
+                 th:text="'おはようございます、' + ${user.lastName} + ${user.firstName} + 'さん'">
+            </div>
+            <div class="topbar-right">
+                <button class="btn btn-secondary">ウィジェットを編集</button>
+                <div class="avatar" th:text="${user.lastName.substring(0,1)}"></div>
+            </div>
+        </div>
+
+        <!-- ウィジェットグリッド -->
+        <div class="widgets-grid">
+
+            <!-- 担当タスク -->
+            <div class="widget">
+                <div class="widget-label">担当タスク</div>
+                <div class="widget-value">12</div>
+                <div class="widget-sub">うち期限間近 <span class="text-danger">3件</span></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 42%;"></div>
+                </div>
+                <div class="text-muted" style="font-size: 11px; margin-top: 4px;">完了率 42%</div>
+            </div>
+
+            <!-- 今週の完了 -->
+            <div class="widget">
+                <div class="widget-label">今週の完了</div>
+                <div class="widget-value">7</div>
+                <div class="widget-sub">先週比 <span class="text-success">+2件</span></div>
+            </div>
+
+            <!-- クイックアクション -->
+            <div class="widget">
+                <div class="widget-label">クイックアクション</div>
+                <div class="quick-actions">
+                    <a href="#" class="quick-action-btn">＋ タスクを作成</a>
+                    <a href="#" class="quick-action-btn">＋ プロジェクトを作成</a>
+                    <a href="#" class="quick-action-btn">＋ チームを作成</a>
+                </div>
+            </div>
+
+            <!-- 期限間近のタスク -->
+            <div class="widget widget-wide">
+                <div class="widget-label">期限間近のタスク</div>
+                <div class="task-list">
+                    <div class="task-row">
+                        <span class="task-title">APIエンドポイントの設計</span>
+                        <span class="badge badge-high">HIGH</span>
+                        <span class="task-due">明日</span>
+                    </div>
+                    <div class="task-row">
+                        <span class="task-title">ログイン画面のデザイン修正</span>
+                        <span class="badge badge-medium">MEDIUM</span>
+                        <span class="task-due">7/8</span>
+                    </div>
+                    <div class="task-row">
+                        <span class="task-title done">DB設計レビュー</span>
+                        <span class="badge badge-done">DONE</span>
+                        <span class="task-due">7/2</span>
+                    </div>
+                    <div class="task-row">
+                        <span class="task-title">テスト仕様書の作成</span>
+                        <span class="badge badge-high">HIGH</span>
+                        <span class="task-due">7/10</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 最近のアクティビティ -->
+            <div class="widget">
+                <div class="widget-label">最近のアクティビティ</div>
+                <div class="activity-list">
+                    <div class="activity-row">
+                        <div class="avatar" style="width:28px;height:28px;font-size:11px;flex-shrink:0;">山</div>
+                        <div>
+                            <div class="activity-content">山田さんがタスクを完了にしました</div>
+                            <div class="activity-time">10分前</div>
+                        </div>
+                    </div>
+                    <div class="activity-row">
+                        <div class="avatar" style="width:28px;height:28px;font-size:11px;flex-shrink:0;background:var(--success-bg);color:var(--success);">佐</div>
+                        <div>
+                            <div class="activity-content">佐藤さんがコメントを投稿しました</div>
+                            <div class="activity-time">1時間前</div>
+                        </div>
+                    </div>
+                    <div class="activity-row">
+                        <div class="avatar" style="width:28px;height:28px;font-size:11px;flex-shrink:0;background:var(--warning-bg);color:var(--warning);">鈴</div>
+                        <div>
+                            <div class="activity-content">鈴木さんがメンバーに参加しました</div>
+                            <div class="activity-time">昨日</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- チーム統計 -->
+            <div class="widget widget-full">
+                <div class="widget-label">チーム統計</div>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <div class="stat-num">24</div>
+                        <div class="stat-lbl">総タスク数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num text-success">10</div>
+                        <div class="stat-lbl">完了済み</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num text-danger">3</div>
+                        <div class="stat-lbl">期限切れ</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num">5</div>
+                        <div class="stat-lbl">メンバー数</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="drag-hint">ウィジェットはドラッグ&ドロップで並べ替えられます</div>
+    </main>
+
+</div>
+</body>
+</html>

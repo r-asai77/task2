@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ログイン - TaskBoard</title>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+<div class="auth-wrapper">
+    <div class="auth-box">
+        <div class="auth-logo">TaskBoard</div>
+        <div class="auth-subtitle">アカウントにログイン</div>
+
+        <div th:if="${successMessage}" class="alert-success" th:text="${successMessage}"></div>
+        <div th:if="${param.error}" class="alert-danger">ログインIDまたはパスワードが正しくありません</div>
+        <div th:if="${param.logout}" class="alert-success">ログアウトしました</div>
+
+        <form th:action="@{/login}" method="post" autocomplete="off">
+            <input type="text" name="fake_user" style="display:none;">
+            <input type="password" name="fake_pass" style="display:none;">
+            <div class="form-group">
+                <label class="form-label" for="loginId">ログインID</label>
+                <input type="text" id="loginId" name="loginId" placeholder="ログインIDを入力" autocomplete="off" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="password">パスワード</label>
+                <input type="password" id="password" name="password" placeholder="パスワードを入力" autocomplete="new-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top: 8px;">ログイン</button>
+        </form>
+
+        <hr class="divider">
+
+        <div class="auth-footer">
+            アカウントをお持ちでない方は <a th:href="@{/register}">新規登録</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
