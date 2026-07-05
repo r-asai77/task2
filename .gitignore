@@ -19,6 +19,7 @@ target/
 *.iml
 *.ipr
 node_modules/
+logs/
 
 ### NetBeans ###
 /nbproject/private/

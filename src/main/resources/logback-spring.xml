@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <property name="LOG_DIR_APP"   value="logs/app"/>
+    <property name="LOG_DIR_ERROR" value="logs/error"/>
+    <property name="LOG_PATTERN"   value="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} : %msg%n"/>
+
+    <!-- コンソール -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- 全ログ（logs/app/YYYYMMDD_app.log） -->
+    <appender name="APP_FILE" class="com.app.task.common.logging.DailyFileAppender">
+        <logDir>${LOG_DIR_APP}</logDir>
+        <suffix>app.log</suffix>
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <pattern>${LOG_PATTERN}</pattern>
+        </layout>
+    </appender>
+
+    <!-- WARN以上（logs/error/YYYYMMDD_error.log） -->
+    <appender name="ERROR_FILE" class="com.app.task.common.logging.DailyFileAppender">
+        <logDir>${LOG_DIR_ERROR}</logDir>
+        <suffix>error.log</suffix>
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <pattern>${LOG_PATTERN}</pattern>
+        </layout>
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>WARN</level>
+        </filter>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="APP_FILE"/>
+        <appender-ref ref="ERROR_FILE"/>
+    </root>
+
+</configuration>
