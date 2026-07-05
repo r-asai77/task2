@@ -33,7 +33,7 @@
                         <span style="color:var(--text-muted);font-size:12px;">開始: 6/25</span>
                         <span style="color:var(--text-muted);font-size:12px;">見積: 8h</span>
                     </div>
-                    <div class="task-detail-desc">
+                    <div class="task-detail-desc rich-content">
                         REST APIの各エンドポイントを設計する。認証・チーム・プロジェクト・タスク・コメントの各リソースに対してHTTPメソッドとURLを定義し、リクエスト/レスポンスの仕様をまとめる。
                     </div>
                 </div>
@@ -72,7 +72,7 @@
                                     <span class="comment-author">山田 花子</span>
                                     <span class="comment-time">2025/07/01 10:23</span>
                                 </div>
-                                <div class="comment-text">認証APIはJWT不使用でセッションベースで進める方針で確認取れました。Spring Securityの設定を先に固めてもらえると助かります。</div>
+                                <div class="comment-text rich-content">認証APIはJWT不使用でセッションベースで進める方針で確認取れました。Spring Securityの設定を先に固めてもらえると助かります。</div>
                             </div>
                         </div>
                         <div class="comment-row">
@@ -82,7 +82,7 @@
                                     <span class="comment-author">佐藤 次郎</span>
                                     <span class="comment-time">2025/07/02 14:05</span>
                                 </div>
-                                <div class="comment-text">タスクAPIについて、display_orderをDOUBLEで管理する部分の実装方針を教えてください。移動時の計算ロジックはどこに書きますか？</div>
+                                <div class="comment-text rich-content">タスクAPIについて、display_orderをDOUBLEで管理する部分の実装方針を教えてください。移動時の計算ロジックはどこに書きますか？</div>
                             </div>
                         </div>
                         <div class="comment-row">
@@ -92,7 +92,7 @@
                                     <span class="comment-author">田中 太郎</span>
                                     <span class="comment-time">2025/07/02 15:30</span>
                                 </div>
-                                <div class="comment-text">移動前後のdisplay_orderの中間値を取る形にします。ServiceLayerで計算してRepositoryに渡す予定です。</div>
+                                <div class="comment-text rich-content">移動前後のdisplay_orderの中間値を取る形にします。ServiceLayerで計算してRepositoryに渡す予定です。</div>
                             </div>
                         </div>
                     </div>
@@ -100,7 +100,22 @@
                     <!-- コメント投稿 -->
                     <div class="comment-form">
                         <div class="avatar" style="width:32px;height:32px;font-size:12px;flex-shrink:0;" th:text="${user.lastName.substring(0,1)}"></div>
-                        <textarea class="comment-input" placeholder="コメントを入力..."></textarea>
+                        <div style="flex:1;">
+                            <div class="tiptap-wrapper">
+                                <div class="tiptap-toolbar" id="comment-toolbar">
+                                    <button type="button" data-action="bold" title="太字"><b>B</b></button>
+                                    <button type="button" data-action="italic" title="斜体"><i>I</i></button>
+                                    <button type="button" data-action="strike" title="取り消し線"><s>S</s></button>
+                                    <div class="sep"></div>
+                                    <button type="button" data-action="bullet" title="箇条書き">・―</button>
+                                    <button type="button" data-action="ordered" title="番号リスト">1.</button>
+                                    <button type="button" data-action="code" title="コード">&lt;/&gt;</button>
+                                    <button type="button" data-action="link" title="リンク">🔗</button>
+                                </div>
+                                <div class="tiptap-editor comment-size" id="comment-editor"></div>
+                            </div>
+                            <input type="hidden" id="comment-input" name="content">
+                        </div>
                         <button class="btn btn-primary" style="width:auto;white-space:nowrap;align-self:flex-end;">投稿</button>
                     </div>
                 </div>
@@ -153,5 +168,9 @@
     </main>
 
 </div>
+<script type="module">
+    import { initEditor } from '/js/tiptap-editor.js'
+    initEditor('comment-editor', 'comment-input')
+</script>
 </body>
 </html>

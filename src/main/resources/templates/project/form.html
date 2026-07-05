@@ -30,7 +30,25 @@
 
                     <div class="form-group">
                         <label class="form-label">説明</label>
-                        <textarea style="resize:vertical;min-height:100px;" placeholder="プロジェクトの概要を入力..."></textarea>
+                        <div class="tiptap-wrapper">
+                            <div class="tiptap-toolbar" id="project-desc-toolbar">
+                                <button type="button" data-action="bold" title="太字"><b>B</b></button>
+                                <button type="button" data-action="italic" title="斜体"><i>I</i></button>
+                                <button type="button" data-action="strike" title="取り消し線"><s>S</s></button>
+                                <div class="sep"></div>
+                                <button type="button" data-action="h2" title="見出し2">H2</button>
+                                <button type="button" data-action="h3" title="見出し3">H3</button>
+                                <div class="sep"></div>
+                                <button type="button" data-action="bullet" title="箇条書き">・―</button>
+                                <button type="button" data-action="ordered" title="番号リスト">1.</button>
+                                <button type="button" data-action="blockquote" title="引用">❝</button>
+                                <button type="button" data-action="code" title="コード">&lt;/&gt;</button>
+                                <button type="button" data-action="link" title="リンク">🔗</button>
+                                <button type="button" data-action="hr" title="区切り線">—</button>
+                            </div>
+                            <div class="tiptap-editor" id="project-desc-editor"></div>
+                        </div>
+                        <input type="hidden" id="project-desc-input" name="description">
                     </div>
 
                     <div class="form-row-2">
@@ -87,5 +105,9 @@
     </main>
 
 </div>
+<script type="module">
+    import { initEditor } from '/js/tiptap-editor.js'
+    initEditor('project-desc-editor', 'project-desc-input')
+</script>
 </body>
 </html>
