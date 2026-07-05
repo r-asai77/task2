@@ -82,6 +82,15 @@
                 <div class="project-form-side">
 
                     <div class="form-group">
+                        <label class="form-label">カテゴリ/タグ</label>
+                        <div class="tag-input-wrapper" id="project-tags-wrapper"></div>
+                        <div class="tag-hint">Enter または , で追加</div>
+                        <input type="hidden" id="project-tags-input" name="tags">
+                    </div>
+
+                    <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;">
+
+                    <div class="form-group">
                         <label class="form-label">メンバーを追加</label>
                         <input type="text" placeholder="名前で検索..." autocomplete="off">
                         <div class="member-search-hint">チームメンバーから追加できます</div>
@@ -107,7 +116,9 @@
 </div>
 <script type="module">
     import { initEditor } from '/js/tiptap-editor.js'
+    import { initTagInput } from '/js/tag-input.js'
     initEditor('project-desc-editor', 'project-desc-input')
+    initTagInput('project-tags-wrapper', 'project-tags-input')
 </script>
 </body>
 </html>

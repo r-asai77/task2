@@ -1,5 +1,6 @@
 package com.app.task.auth.service;
 
+import com.app.task.auth.dto.LoginUser;
 import com.app.task.user.entity.User;
 import com.app.task.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -21,10 +22,6 @@ public class CustomUserDetailsService implements UserDetailsService {
         User user = userRepository.findByLoginId(loginId)
                 .orElseThrow(() -> new UsernameNotFoundException("ユーザーが見つかりません: " + loginId));
 
-        return org.springframework.security.core.userdetails.User.builder()
-                .username(user.getLoginId())
-                .password(user.getPassword())
-                .authorities(Collections.emptyList())
-                .build();
+        return new LoginUser(user.getId(), user.getLoginId(), user.getPassword(), Collections.emptyList());
     }
 }

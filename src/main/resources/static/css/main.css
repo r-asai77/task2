@@ -14096,6 +14096,186 @@ select::placeholder {
 
 /*# sourceMappingURL=main.css.map */
 
+/* ===== File Drop Zone ===== */
+.file-drop-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-input);
+  color: var(--text-muted);
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+.file-drop-zone.drag-over {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.file-drop-text {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.file-drop-or {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.btn-file-select {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 6px 14px;
+  transition: border-color 0.15s, color 0.15s;
+}
+.btn-file-select:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 12px;
+  padding: 6px 10px;
+  color: var(--text-secondary);
+}
+.file-item-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+.file-item-size { color: var(--text-muted); }
+.file-item-remove {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+}
+.file-item-remove:hover { color: var(--danger); }
+
+/* ===== Comment File Attach ===== */
+.btn-comment-attach {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 5px 12px;
+  transition: border-color 0.15s, color 0.15s;
+}
+.btn-comment-attach:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.comment-file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.comment-file-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 12px;
+  padding: 5px 10px;
+}
+.comment-file-item-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+.comment-file-item-size { color: var(--text-muted); }
+.comment-file-item-remove {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+}
+.comment-file-item-remove:hover { color: var(--danger); }
+
+/* ===== Tag Input ===== */
+.tag-input-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-height: 38px;
+  cursor: text;
+}
+.tag-input-wrapper:focus-within {
+  border-color: var(--accent);
+}
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-radius: 4px;
+  font-size: 12px;
+  padding: 2px 8px;
+}
+.tag-chip button {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+  opacity: 0.7;
+}
+.tag-chip button:hover { opacity: 1; }
+.tag-input-field {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 13px;
+  min-width: 80px;
+  outline: none;
+  padding: 2px 0;
+  flex: 1;
+}
+.tag-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
 /* ===== TipTap Editor ===== */
 .tiptap-wrapper {
   border: 1px solid var(--border);
